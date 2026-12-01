@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.0+Alpha0.58 - 2026-12-01
+
+- Show Adventurer and Lost Duckling with their role art in the opening, markers and match results.
+- Hide opening appearances between Lost Duckling and its Duck teammates using viewer-specific anonymity.
+- Update GooseTools on the client and server with the matching Whoiskiller data and resource packs. Protocol remains 52.
+
 ## 1.17.0+Alpha0.57 - 2026-11-25
 
 - Fix a Minecraft 26.3 client startup crash by creating the Broodkeeper chick's model items when first rendered.

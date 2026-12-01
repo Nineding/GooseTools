@@ -19,7 +19,9 @@ class PlayerMarkerCatalogTest {
                 .map(PlayerMarkerCatalog.Definition::code)
                 .collect(Collectors.toSet());
 
-        assertEquals(81, definitions.size());
+        assertEquals(83, definitions.size());
+        assertEquals(133, PlayerMarkerCatalog.byRoleKey("role.good.adventurer").code());
+        assertEquals(227, PlayerMarkerCatalog.byRoleKey("role.evil.lostduckling").code());
         assertEquals(224, PlayerMarkerCatalog.byRoleKey("role.evil.sineater").code());
         assertEquals(225, PlayerMarkerCatalog.byRoleKey("role.evil.exchanger").code());
         assertEquals(226, PlayerMarkerCatalog.byRoleKey("role.evil.swordman").code());

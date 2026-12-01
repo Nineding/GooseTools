@@ -7,10 +7,14 @@ import static org.junit.jupiter.api.Assertions.*;
 class RoleIntroArtworkTest {
     @Test void packIndependentRolesAndOrdinaryDuckHaveReadableBundledArtwork() throws Exception {
         for (var role : RoleIntroCatalog.roles()) {
-            // Broodkeeper artwork belongs to the required Whoiskiller resource pack.
-            if (!role.tag().equals("Broodkeeper")) assertArtwork(role.tag());
+            // These role cards are supplied by the paired Whoiskiller resource pack.
+            if (!java.util.Set.of("Broodkeeper", "Adventurer", "LostDuckling").contains(role.tag())) {
+                assertArtwork(role.tag());
+            }
         }
         assertEquals("broodkeeper", RoleIntroArtwork.sprite("Broodkeeper").orElseThrow());
+        assertEquals("adventurer", RoleIntroArtwork.sprite("Adventurer").orElseThrow());
+        assertEquals("lostduckling", RoleIntroArtwork.sprite("LostDuckling").orElseThrow());
         assertArtwork("Duck");
         assertEquals("dueling_dodo", RoleIntroArtwork.sprite("DuelingDodos").orElseThrow());
         assertEquals("witch_doctor", RoleIntroArtwork.sprite("WitchDoctor").orElseThrow());

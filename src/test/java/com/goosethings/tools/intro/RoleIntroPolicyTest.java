@@ -49,6 +49,41 @@ class RoleIntroPolicyTest {
         assertTrue(RoleIntroPolicy.roster(duck, all, false).stream().noneMatch(RoleIntroPolicy.Member::anonymous));
     }
 
+    @Test void lostDucklingMasksBothWaysWhileOtherDucksStillRecognizeEachOther() {
+        var lost = player(8, "evil", "LostDuckling");
+        var duck = player(3, "evil", "Spy");
+        var ally = player(6, "evil", "Sniper");
+        var mimic = player(4, "good", "Mimic");
+        var goose = player(1, "good", "Adventurer");
+        var all = List.of(goose, duck, mimic, ally, lost);
+
+        assertEquals(List.of(new RoleIntroPolicy.Member(lost.id(), false)),
+                RoleIntroPolicy.roster(lost, List.of(goose, lost)));
+        assertEquals(List.of(new RoleIntroPolicy.Member(lost.id(), false),
+                new RoleIntroPolicy.Member(duck.id(), false, true)),
+                RoleIntroPolicy.roster(lost, List.of(goose, duck, lost)));
+        assertEquals(List.of(lost.id()), anonymousIds(RoleIntroPolicy.roster(duck, all)));
+        assertEquals(List.of(duck.id(), mimic.id(), ally.id()), anonymousIds(RoleIntroPolicy.roster(lost, all)));
+        assertTrue(anonymousIds(RoleIntroPolicy.roster(goose, all)).isEmpty());
+        assertEquals(List.of(mimic.id(), ally.id(), lost.id()), anonymousIds(RoleIntroPolicy.roster(duck, all, true)));
+    }
+
+    @Test void duckLoversMaskLostDucklingWhileGooseLoversSeeTheirPartner() {
+        var lost = player(1, "evil", "LostDuckling", "Lover", "lover_with_2");
+        var duck = player(2, "evil", "Lover", "lover_with_1");
+        var goose = player(2, "good", "Lover", "lover_with_1");
+        var sideDuck = player(3, "evil");
+
+        assertEquals(List.of(duck.id(), sideDuck.id()),
+                anonymousIds(RoleIntroPolicy.roster(lost, List.of(lost, duck, sideDuck))));
+        assertEquals(List.of(lost.id()), anonymousIds(RoleIntroPolicy.roster(duck, List.of(lost, duck, sideDuck))));
+        assertTrue(anonymousIds(RoleIntroPolicy.roster(goose, List.of(lost, goose, sideDuck))).isEmpty());
+    }
+
+    private static List<UUID> anonymousIds(List<RoleIntroPolicy.Member> roster) {
+        return roster.stream().filter(RoleIntroPolicy.Member::anonymous).map(RoleIntroPolicy.Member::id).toList();
+    }
+
     @Test void blindDuckSoloAndBirdDoNotInventAnonymousTeammates() {
         var duck = player(1, "evil"); var bird = player(2, "neutral", "Dodo");
         assertEquals(List.of(new RoleIntroPolicy.Member(duck.id(), false)), RoleIntroPolicy.roster(duck, List.of(duck, bird), true));
@@ -140,7 +175,9 @@ class RoleIntroPolicyTest {
     }
 
     @Test void catalogCoversExistingRolesAndKeepsEnglishFallbacks() {
-        assertEquals(71,RoleIntroCatalog.roles().size());
+        assertEquals(73,RoleIntroCatalog.roles().size());
+        assertEquals("role.good.adventurer",RoleIntroCatalog.byTag("Adventurer").key());
+        assertEquals("role.evil.lostduckling",RoleIntroCatalog.byTag("LostDuckling").key());
         assertEquals("role.neutral.broodkeeper",RoleIntroCatalog.byTag("Broodkeeper").key());
         assertEquals("role.evil.swordman",RoleIntroCatalog.byTag("Swordman").key());
         assertEquals("role.evil.sineater",RoleIntroCatalog.byTag("SinEater").key());
