@@ -81,6 +81,7 @@ public final class PlayerMarkerCatalog {
         addRole(definitions, 130, Faction.GOOSE, "broker", "Broker", "broker");
         addRole(definitions, 131, Faction.GOOSE, "spook", "Spook", "spook");
         addRole(definitions, 132, Faction.GOOSE, "chamberlain", "Chamberlain", "chamberlain");
+        addRole(definitions, 133, Faction.GOOSE, "adventurer", "Adventurer", "adventurer");
 
         addRole(definitions, 201, Faction.DUCK, "cannibal", "Cannibal", "cannibal");
         addRole(definitions, 202, Faction.DUCK, "morphling", "Morphling", "morphling");
@@ -108,6 +109,7 @@ public final class PlayerMarkerCatalog {
         addRole(definitions, 224, Faction.DUCK, "sineater", "Sin Eater", "sineater");
         addRole(definitions, 225, Faction.DUCK, "exchanger", "Exchanger", "exchanger");
         addRole(definitions, 226, Faction.DUCK, "swordman", "Swordsman", "swordsman");
+        addRole(definitions, 227, Faction.DUCK, "lostduckling", "Lost Duckling", "lostduckling");
 
         addRole(definitions, 301, Faction.BIRD, "dodo", "Dodo", "dodo");
         addRole(definitions, 302, Faction.BIRD, "duelingdodos", "Dueling Dodos", "dueling_dodo");

@@ -53,15 +53,17 @@ public final class RoleIntroPolicy {
             };
             if (show) main.add(target);
         }
-        if (blindDuck && theme == DUCK) {
+        if (theme == DUCK && (blindDuck || viewer.tags().contains("LostDuckling"))) {
             // The hero's position must not reveal which anonymous allies have lower seat numbers.
             main.addFirst(viewer);
         } else {
             main.add(viewer);
-            main.sort(java.util.Comparator.comparingInt(Player::seat).thenComparing(Player::id));
+            main.sort(java.util.Comparator.comparing((Player target) -> hidesLostDucklingPair(viewer, target))
+                    .thenComparingInt(Player::seat).thenComparing(Player::id));
         }
         for (Player player : main) result.add(new Member(player.id(), false,
-                blindDuck && theme == DUCK && !player.id().equals(viewer.id())));
+                hidesLostDucklingPair(viewer, player)
+                        || blindDuck && theme == DUCK && !player.id().equals(viewer.id())));
         if (theme == LOVER && viewer.tags().contains("evil")) {
             for (Player target : participants.stream().sorted(java.util.Comparator.comparingInt(Player::seat)
                     .thenComparing(Player::id)).toList()) {
@@ -69,11 +71,18 @@ public final class RoleIntroPolicy {
                 boolean teammate = target.tags().contains("evil") && !target.tags().contains("Lover")
                         || target.tags().contains("Mimic");
                 if (teammate && result.stream().noneMatch(member -> member.id().equals(target.id()))) {
-                    result.add(new Member(target.id(), true, blindDuck));
+                    result.add(new Member(target.id(), true, blindDuck || hidesLostDucklingPair(viewer, target)));
                 }
             }
         }
         return List.copyOf(result);
+    }
+
+    private static boolean hidesLostDucklingPair(Player viewer, Player target) {
+        if (viewer.id().equals(target.id()) || !viewer.tags().contains("evil")) return false;
+        return target.tags().contains("LostDuckling")
+                || viewer.tags().contains("LostDuckling")
+                && (target.tags().contains("evil") || target.tags().contains("Mimic"));
     }
 
     private static boolean partners(Player viewer, Player target, List<Player> participants) {

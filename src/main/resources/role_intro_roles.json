@@ -637,5 +637,23 @@
   "descriptionFallback": "Mark two players and swap their positions",
   "color": 16741235,
   "faction": 1
-}
+},
+  {
+    "tag": "Adventurer",
+    "key": "role.good.adventurer",
+    "fallback": "Adventurer",
+    "descriptionKey": "role.good.adventurer.subtitle",
+    "descriptionFallback": "Immune to environmental deaths",
+    "color": 7602054,
+    "faction": 0
+  },
+  {
+    "tag": "LostDuckling",
+    "key": "role.evil.lostduckling",
+    "fallback": "Lost Duckling",
+    "descriptionKey": "role.evil.lostduckling.subtitle",
+    "descriptionFallback": "You and your Duck teammates are anonymous to each other",
+    "color": 16741235,
+    "faction": 1
+  }
 ]
