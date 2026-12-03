@@ -515,6 +515,11 @@ public final class DreamStandInServer {
         for (ServerPlayer source : server.getPlayerList().getPlayers()) {
             if (!ProjectionBodyServer.isRetained(source)) continue;
             int kind = DreamAvatarServer.projectionKind(source);
+            // Keep Astral and Esper's remote avatars private from each other.
+            if ((viewerKind == GooseToolsPayloads.ProjectionBody.ASTRAL && kind == GooseToolsPayloads.ProjectionBody.ESPER)
+                    || (viewerKind == GooseToolsPayloads.ProjectionBody.ESPER && kind == GooseToolsPayloads.ProjectionBody.ASTRAL)) {
+                continue;
+            }
             boolean owner = source == viewer;
             UUID targetId = DreamAvatarServer.projectionTarget(source);
             boolean controlledViewer = kind == GooseToolsPayloads.ProjectionBody.MIME
