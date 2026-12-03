@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.0+Alpha0.59 - 2026-12-03
+
+- Hide the Astral spirit and Esper possession avatar from each other while both skills are active, including when borrowed by Seagull. Their physical bodies remain visible and interactable.
+- Update GooseTools on the client and server. The existing GooseThings and Whoiskiller packs remain compatible. Network protocol stays at 52.
+
 ## 1.17.0+Alpha0.58 - 2026-12-01
 
 - Show Adventurer and Lost Duckling with their role art in the opening, markers and match results.

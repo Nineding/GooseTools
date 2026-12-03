@@ -8,6 +8,7 @@ import com.goosethings.tools.client.nametag.NameTagClientState;
 import com.goosethings.tools.client.nametag.NameTagRenderer;
 import com.goosethings.tools.dream.DreamAvatarServer;
 import com.goosethings.tools.dream.DreamSpatialContext;
+import com.goosethings.tools.dream.DreamStandInServer;
 import com.goosethings.tools.network.MandatoryHandshake;
 import com.goosethings.tools.network.GooseToolsPayloads;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -31,6 +32,7 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
@@ -51,6 +53,7 @@ import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -366,6 +369,7 @@ public final class RetainedProjectionRegression implements ClientModInitializer 
             GooseTools.LOGGER.info("Retained projection passed {} {}",ownerView?"owner":"observer",ROLES[scenario%4]);
             if (++scenario==11) {
                 finish(mc,"PASS "+checks+" checks: backend JOIN camera/input reset and scene revision isolation, actual four-role datapack entry points, owner and tracked remote observer, "
+                        +"Astral/Esper avatar privacy in both activation orders and after return, regular and dead spectators, "
                         +"Seagull borrowing, predicted Mime input, continuous tracked player identity/walk cycles, victim follow camera with zero ongoing teleports, native body ID/render, 20-block separation, crosshair/voice origins, "
                         +"physical/remote coordinates, armour, airborne gravity/landing, native sprint particles/footsteps, silence restoration, return, meeting/swallowing/death/disconnect cleanup, "
                         +"Mime victim third-person nametag privacy and recovery, native attack/use suppression, queued self-attack rejection without disconnect, Shift lock and post-control native attack/Shift recovery");
@@ -475,8 +479,57 @@ public final class RetainedProjectionRegression implements ClientModInitializer 
             try {
                 Field verified=MandatoryHandshake.class.getDeclaredField("VERIFIED");verified.setAccessible(true);
                 ((Set<UUID>)verified.get(null)).add(fakeId);
+                verifyProjectionVisibility(player, fake, walker);
             }catch(Exception error){throw new RuntimeException(error);}
         },srv);
+    }
+
+    private void verifyProjectionVisibility(ServerPlayer astral, ServerPlayer esper, ServerPlayer witness)
+            throws ReflectiveOperationException {
+        Method buildScene = DreamStandInServer.class.getDeclaredMethod("buildScene", MinecraftServer.class, ServerPlayer.class);
+        buildScene.setAccessible(true);
+        for (boolean astralFirst : new boolean[]{true, false}) {
+            ServerPlayer first = astralFirst ? astral : esper;
+            ServerPlayer second = astralFirst ? esper : astral;
+            for (ServerPlayer projecting : List.of(first, second)) {
+                var kind = projecting == astral ? ProjectionBodyServer.Kind.ASTRAL : ProjectionBodyServer.Kind.ESPER;
+                require(ProjectionBodyServer.prepare(projecting, kind), "could not prepare " + kind);
+                if (projecting == esper) {
+                    require(DreamAvatarServer.followProjection(esper, witness), "Esper did not follow its target");
+                }
+                require(ProjectionBodyServer.commit(projecting), "could not commit " + kind);
+            }
+            require(!hasProjectionAvatar(buildScene, astral, esper), "Astral received Esper's remote avatar");
+            require(!hasProjectionAvatar(buildScene, esper, astral), "Esper received Astral's remote avatar");
+            require(hasProjectionAvatar(buildScene, astral, astral), "Astral lost their own remote avatar");
+            require(hasProjectionAvatar(buildScene, esper, esper), "Esper lost their own remote avatar");
+            for (ServerPlayer source : List.of(astral, esper)) {
+                require(source.level().getEntity(source.getId()) == source, "the physical body stopped being tracked");
+                require(!hasProjectionAvatar(buildScene, witness, source), "a living player received a remote avatar");
+            }
+            witness.addTag("spectator");
+            try {
+                for (ServerPlayer source : List.of(astral, esper)) {
+                    require(hasProjectionAvatar(buildScene, witness, source), "a dead spectator lost a remote avatar");
+                }
+                require(ProjectionBodyServer.returnToBody(second), "second projection did not return");
+                require(!hasProjectionAvatar(buildScene, witness, second), "remote avatar survived its return");
+                require(hasProjectionAvatar(buildScene, witness, first), "the remaining remote avatar was removed");
+                require(!hasProjectionAvatar(buildScene, second, first), "a returning player received a remote avatar");
+                require(ProjectionBodyServer.returnToBody(first), "first projection did not return");
+                require(!hasProjectionAvatar(buildScene, witness, first), "remote avatar survived both returns");
+            } finally {
+                witness.removeTag("spectator");
+            }
+        }
+    }
+
+    private static boolean hasProjectionAvatar(Method buildScene, ServerPlayer viewer, ServerPlayer source)
+            throws ReflectiveOperationException {
+        @SuppressWarnings("unchecked")
+        var scene = (List<GooseToolsPayloads.DreamStandIn>) buildScene.invoke(null, viewer.level().getServer(), viewer);
+        return scene.stream().anyMatch(entity -> entity.kind() == GooseToolsPayloads.DreamStandIn.LIVE_AVATAR
+                && entity.sourcePlayerId().equals(source.getUUID()));
     }
 
     private void begin(ServerPlayer local) {
