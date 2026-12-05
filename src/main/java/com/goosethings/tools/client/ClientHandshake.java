@@ -10,6 +10,8 @@ import com.goosethings.tools.client.vision.BlackoutAssistClient;
 import com.goosethings.tools.client.vision.BlackoutSettingsScreen;
 import com.goosethings.tools.client.presence.GamePresenceClient;
 import com.goosethings.tools.network.GooseToolsPayloads;
+import com.goosethings.tools.network.ClientModListPayloads;
+import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -19,15 +21,14 @@ public final class ClientHandshake {
     }
 
     public static void register() {
+        ClientConfigurationNetworking.registerGlobalReceiver(ClientModListPayloads.Request.TYPE, (payload, context) -> {
+            context.client().execute(() -> checkServerVersion(payload.serverVersion(), payload.protocol()));
+            var modIds = FabricLoader.getInstance().getAllMods().stream()
+                    .map(mod -> mod.getMetadata().getId()).sorted().toList();
+            context.responseSender().sendPacket(new ClientModListPayloads.Report(payload.nonce(), modIds));
+        });
         ClientPlayNetworking.registerGlobalReceiver(GooseToolsPayloads.HelloS2C.TYPE, (payload, context) -> {
-            context.client().execute(() -> {
-                try {
-                    com.goosethings.tools.client.update.AutoUpdateManager.onServerVersion(
-                            payload.version(), payload.protocol());
-                } catch (IllegalArgumentException invalidVersion) {
-                    GooseTools.LOGGER.warn("Server requested an unsupported GooseTools update version");
-                }
-            });
+            context.client().execute(() -> checkServerVersion(payload.version(), payload.protocol()));
             context.responseSender().sendPacket(new GooseToolsPayloads.HelloC2S(
                     GooseTools.PROTOCOL_VERSION,
                     GooseTools.VERSION,
@@ -74,5 +75,13 @@ public final class ClientHandshake {
         ClientPlayNetworking.registerGlobalReceiver(GooseToolsPayloads.OpenClientSettingsS2C.TYPE, (payload, context) ->
                 context.client().execute(() -> context.client().setScreenAndShow(
                         new BlackoutSettingsScreen(context.client().gui.screen()))));
+    }
+
+    private static void checkServerVersion(String version, int protocol) {
+        try {
+            com.goosethings.tools.client.update.AutoUpdateManager.onServerVersion(version, protocol);
+        } catch (IllegalArgumentException invalidVersion) {
+            GooseTools.LOGGER.warn("Server requested an unsupported GooseTools update version");
+        }
     }
 }
