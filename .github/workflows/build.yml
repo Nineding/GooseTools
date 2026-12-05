@@ -2,10 +2,10 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, maintenance/1.17]
     tags: ["v*"]
   pull_request:
-    branches: [main]
+    branches: [main, maintenance/1.17]
 
 permissions:
   contents: read
@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/maintenance/1.17' || startsWith(github.ref, 'refs/tags/v'))
     needs: build
     runs-on: ubuntu-latest
     permissions:

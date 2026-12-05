@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.1 - 2026-12-05
+
+- Servers can require players to report their Fabric mod list before entering the world. On those servers, optional mods may be omitted, and the connection is refused if the client reports a mod ID absent from the server's installation.
+- Update GooseTools on the client and server. For each public instance, create `config/goosetools/enforce-client-mod-allowlist` and restart to activate the check. The existing gameplay protocol remains 50.
+
 ## 1.17.0 - 2026-11-07
 
 在 1.16.0 基础上，汇总已合入主线的 1.16.0+Alpha 系列更新（至 Alpha0.27）。
