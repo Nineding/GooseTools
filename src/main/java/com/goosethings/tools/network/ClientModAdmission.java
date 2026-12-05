@@ -44,8 +44,8 @@ public final class ClientModAdmission {
             if (!ServerConfigurationNetworking.canSend(handler, ClientModListPayloads.Request.TYPE)) {
                 handler.disconnect(Component.translatableWithFallback(
                         "disconnect.goosetools.mod_list_required",
-                        "Install GooseTools %s to verify your mod list before joining this server.",
-                        GooseTools.VERSION));
+                        "Install GooseTools %s to verify your mod list before joining this server. Download: %s",
+                        GooseTools.VERSION, "https://github.com/Nineding/GooseTools/releases/tag/v" + GooseTools.VERSION));
                 return;
             }
             var task = new VerifyModsTask(handler, allowed);

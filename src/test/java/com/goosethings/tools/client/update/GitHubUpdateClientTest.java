@@ -93,6 +93,13 @@ class GitHubUpdateClientTest {
         assertTrue(GitHubUpdateClient.release(alpha, "1.15.1", false, "1.15.0+Alpha0.6").isEmpty());
     }
 
+    @Test void automaticPreviewChecksDoNotUndoTheUnifiedReleaseUpgrade() {
+        var previous = release("1.17.0+Alpha0.59", true);
+        assertTrue(GitHubUpdateClient.release(previous, "1.17.2", true, null).isEmpty());
+        assertTrue(GitHubUpdateClient.release(previous, "1.17.2", true, "1.17.0+Alpha0.59").isPresent());
+        assertTrue(GitHubUpdateClient.release(release("1.17.2+Alpha0.1", true), "1.17.2", true, null).isPresent());
+    }
+
     @Test void rejectsForeignRepositoriesAndNonHttpsAddresses() {
         var release = JsonParser.parseString(RELEASE.replace("Nineding/GooseTools", "attacker/GooseTools")).getAsJsonObject();
         assertTrue(GitHubUpdateClient.release(release, "1.14.0", true, null).isEmpty());

@@ -78,7 +78,7 @@
   "screen.goosetools.web.title": "鹅鸭杀指南",
   "disconnect.goosetools.required": "此鹅鸭杀服务器要求客户端安装 GooseTools。",
   "disconnect.goosetools.handshake_timeout": "GooseTools 握手超时。",
-  "disconnect.goosetools.mod_list_required": "请安装 GooseTools %s，以便在进服前验证模组清单。",
+  "disconnect.goosetools.mod_list_required": "请安装 GooseTools %s，以便在进服前验证模组清单。下载地址：%s",
   "disconnect.goosetools.mod_list_timeout": "等待 GooseTools 提交模组清单超时。",
   "disconnect.goosetools.mod_list_invalid": "GooseTools 提交的模组清单无效。",
   "disconnect.goosetools.extra_mods": "请移除服务器未安装的模组后重连（共 %s 个）：%s",
