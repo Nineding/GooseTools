@@ -323,6 +323,7 @@ loom {
             source sourceSets.flightRegressionTest
             runDir 'build/dream-regression-test'
             vmArg '-Dgoosetools.dreamRegressionTest=true'
+            vmArg '-Dgoosetools.dreamDamageOnly=' + providers.gradleProperty('dreamDamageOnly').isPresent()
             vmArg '-Dgoosetools.testTcp=' + providers.gradleProperty('tcpFixture').getOrElse('false')
             if (providers.gradleProperty('dreamDatapack').isPresent())
                 vmArg '-Dgoosetools.dreamDatapack=' + providers.gradleProperty('dreamDatapack').get()
