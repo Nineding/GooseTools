@@ -42,7 +42,7 @@ public final class UpdateSettingsScreen extends Screen {
             button.setMessage(channelLabel());
         }).bounds(width / 2 - 130, height / 2 - 14, 260, 20)
                 .tooltip(Tooltip.create(AutoUpdateManager.text("channel_hint",
-                        "Stable follows official releases; Alpha follows pre-releases. Your choice is saved immediately.")))
+                        "Stable follows official releases. Alpha also includes pre-releases. Your choice is saved immediately.")))
                 .build());
         addRenderableWidget(Button.builder(AutoUpdateManager.text("check", "Check now / install pending update"),
                 button -> { AutoUpdateManager.resume(); AutoUpdateManager.showProgress(parent); })

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.18.0 - 2026-12-06
+
+整合 1.17 系列全部已发布 Alpha 更新与 1.17.2 的公开服准入校验。
+
+### 公开服与升级
+
+- 公服继续在进入世界前核对玩家提交的 Fabric 模组 ID。默认放行 Sodium、Iris、光影补丁、聊天头像与动画、皮肤加载、Punchy、模组菜单等额外客户端模组及其已知依赖，玩家可省略可选项。
+- 管理员可用 `/goosetools modallowlist list`、`add <id>`、`remove <id>` 在启用校验的子服查看和管理例外。改动即时对后续登录生效，按子服保存并跨重启保留。
+- Alpha 更新通道现在同时检查正式版与预发布版，选择最新兼容版本，保留服务端指定版本的更新能力。
+
+### 角色、棋类和任务
+
+- 五子棋、中国象棋和西洋棋共用像素棋类大厅，支持邀请和多档人机。旁观者在任务期间自动收起手柄，棋局与计时保留。
+- 鹅教堂支持捕鱼达人及训练场独立结算，同步修复棋类手柄与任务热栏冲突。
+- 小鸡饲养员的雏鸡独立渲染，携带动画随玩家同步。新增冒险家、迷途小鸭的身份表现与匿名规则、决斗渡渡鸟升格结算、全员淘汰结算，以及海鸥薯条交互。
+
+### 地图、视角与外观
+
+- 小地图和世界地图增加分类型任务图标、名称、悬停提示与准星距离显示，按局保存追踪选择。区域数据可联动独立编辑器，支持位置名称、隐藏标记和环境音同步。
+- 私密身份确认标记移至会议铭牌上方。修复转场黑屏、会议重连、默剧演员身份泄露、清醒梦者任务骑乘和星界与附身替身相互可见的问题。
+- 贴身宠物随主人渲染，保留“小小的我”皮肤。补齐角色专属刀的 Punchy 动作与樱花之刃居合，减少技能图标刷新触发的重复抬手，并修复 Iris 的会议轮廓渲染。
+
+适用于 Minecraft 26.3 与 Java 25。服务端、房主和客户端同步更新至 GooseTools 1.18.0，协议 52。新增玩法及素材需要配套的 GooseThings 1.18.0 和对应 Whoiskiller 数据包、资源包。
+
 ## 1.17.2 - 2026-12-05
 
 - Servers can require players to report their Fabric mod list before entering the world. On those servers, optional mods may be omitted, and the connection is refused if the client reports a mod ID absent from the server's installation.
