@@ -46,6 +46,7 @@ public final class MandatoryHandshake {
             UUID playerId = player.getUUID();
             clear(playerId);
 
+            if (!handler.isAcceptingMessages() || ClientModAdmission.rejectPlayChannels(handler)) return;
             if (!ServerPlayNetworking.canSend(player, GooseToolsPayloads.HelloS2C.TYPE)) {
                 handler.disconnect(Component.translatableWithFallback(
                         "disconnect.goosetools.required",

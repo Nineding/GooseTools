@@ -82,6 +82,7 @@
   "disconnect.goosetools.mod_list_timeout": "等待 GooseTools 提交模组清单超时。",
   "disconnect.goosetools.mod_list_invalid": "GooseTools 提交的模组清单无效。",
   "disconnect.goosetools.extra_mods": "请移除服务器未安装的模组后重连（共 %s 个）：%s",
+  "disconnect.goosetools.unapproved_mod_channel": "检测到未放行模组 %s 的通信，请移除后重连。",
   "disconnect.goosetools.protocol_mismatch": "GooseTools 协议版本不兼容。服务端：%s；客户端：%s",
   "disconnect.goosetools.version_mismatch": "GooseTools 版本不匹配。此服务器要求安装 %s，你当前为 %s。",
   "message.goosetools.web.unknown_page": "未知的指南页面：%s",
