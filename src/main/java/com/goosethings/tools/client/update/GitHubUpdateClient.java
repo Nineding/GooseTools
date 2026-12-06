@@ -84,15 +84,15 @@ public final class GitHubUpdateClient {
             // recovery available, but automatic updates continue the 1.15.0 Alpha line.
             if(version.equals("1.16.0+Alpha0.1"))return Optional.empty();
             boolean prerelease = json.get("prerelease").getAsBoolean() || parsed.alphaMajor() != null;
-            if (prerelease != alpha) return Optional.empty();
+            if (prerelease && !alpha) return Optional.empty();
             UpdateVersion installed = UpdateVersion.parse(current);
             if(current.equals("1.16.0+Alpha0.1"))installed=UpdateVersion.parse("1.15.0+Alpha0.14");
             if (installed.compareTo(FIRST_UNIFIED_RELEASE) >= 0 && parsed.compareTo(FIRST_UNIFIED_RELEASE) < 0) {
                 return Optional.empty();
             }
-            // Switching channels may select a lower base version (1.15.1 -> 1.15.0+Alpha).
-            // Within the selected channel, never reinstall or downgrade an existing version.
-            if ((installed.alphaMajor() != null) == alpha && parsed.compareTo(installed) <= 0) {
+            // An explicit choice of stable may replace an installed preview with a stable release.
+            boolean returningToStable = !alpha && installed.alphaMajor() != null;
+            if (!returningToStable && parsed.compareTo(installed) <= 0) {
                 return Optional.empty();
             }
         }

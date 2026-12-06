@@ -899,7 +899,7 @@
   "intro.goosetools.act2.duel": "Let the Best Dodo Win",
   "screen.goosetools.update.channel_stable": "Update channel: Stable",
   "screen.goosetools.update.channel_alpha": "Update channel: Alpha / Pre-release",
-  "screen.goosetools.update.channel_hint": "Stable follows official releases; Alpha follows pre-releases. Your choice is saved immediately.",
+  "screen.goosetools.update.channel_hint": "Stable follows official releases. Alpha also includes pre-releases. Your choice is saved immediately.",
   "intro.goosetools.counts.players": "Players",
   "intro.goosetools.counts.geese": "Geese",
   "intro.goosetools.counts.ducks": "Ducks",
@@ -1022,5 +1022,14 @@
   "marker.goosetools.tasks.category.series": "Task Series",
   "marker.goosetools.tasks.category.artisan": "Artisan Task",
   "item.task.sacrificebell": "Sacrifice Bell",
-  "info.line.no_survivorswin": "No Survivors"
+  "info.line.no_survivorswin": "No Survivors",
+  "command.goosetools.modallowlist.list": "Client mod exceptions (%s): %s",
+  "command.goosetools.modallowlist.invalid_id": "Invalid Fabric mod ID: %s",
+  "command.goosetools.modallowlist.installed": "%s is already allowed because it is installed on this server.",
+  "command.goosetools.modallowlist.already_added": "%s is already a client mod exception.",
+  "command.goosetools.modallowlist.already_removed": "%s is not a client mod exception.",
+  "command.goosetools.modallowlist.added": "Allowed client mod %s.",
+  "command.goosetools.modallowlist.removed": "Removed client mod exception %s.",
+  "command.goosetools.modallowlist.save_failed": "Could not save the client mod exceptions.",
+  "command.goosetools.modallowlist.disabled": "The client mod allowlist is disabled on this server."
 }

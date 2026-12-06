@@ -25,10 +25,26 @@ class ClientModAdmissionTest {
     @Test
     void permitsOptionalModsToBeOmittedAndDetectsExtras() {
         var allowed = Set.of("goosetools", "cloth-config", "invmove");
-        assertEquals(List.of(), ClientModAdmission.extraMods(List.of("goosetools"), allowed));
-        assertEquals(List.of(), ClientModAdmission.extraMods(List.of("goosetools", "invmove"), allowed));
+        assertEquals(List.of(), ClientModAdmission.extraMods(List.of("goosetools"), allowed::contains));
+        assertEquals(List.of(), ClientModAdmission.extraMods(List.of("goosetools", "invmove"), allowed::contains));
         assertEquals(List.of("extra_lib", "extra_mod"),
-                ClientModAdmission.extraMods(List.of("extra_mod", "goosetools", "extra_lib"), allowed));
+                ClientModAdmission.extraMods(List.of("extra_mod", "goosetools", "extra_lib"), allowed::contains));
+    }
+
+    @Test
+    void exceptionChangesTakeEffectImmediatelyAndSurviveNewDefaults() throws IOException {
+        var file = mods.resolve("client-mod-exceptions.txt");
+        var defaults = Set.of("iris", "sodium");
+        var exceptions = ClientModExceptions.load(file, defaults);
+        assertEquals(defaults, exceptions.allowed());
+        assertTrue(exceptions.setAllowed("iris", false));
+        assertTrue(exceptions.setAllowed("new_client_mod", true));
+        assertFalse(exceptions.setAllowed("new_client_mod", true));
+        assertEquals(Set.of("new_client_mod", "sodium"), exceptions.allowed());
+        var reloaded = ClientModExceptions.load(file, Set.of("iris", "sodium", "emlib"));
+        assertEquals(Set.of("emlib", "new_client_mod", "sodium"), reloaded.allowed());
+        assertTrue(reloaded.setAllowed("iris", true));
+        assertTrue(ClientModExceptions.load(file, Set.of("sodium")).allowed().contains("iris"));
     }
 
     @Test

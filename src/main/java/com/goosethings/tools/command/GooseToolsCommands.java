@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import com.goosethings.tools.network.GooseToolsPayloads;
+import com.goosethings.tools.network.ClientModAdmission;
 
 import java.io.IOException;
 import java.util.Collection;
@@ -52,6 +53,7 @@ public final class GooseToolsCommands {
                 .requires(source -> source.getEntity() == null
                         || source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(com.goosethings.tools.camera.CameraCommands.cameras())
+                .then(ClientModAdmission.command())
                 .then(com.goosethings.tools.task.TaskServer.command())
                 .then(com.goosethings.tools.game.GameServer.command())
                 .then(com.goosethings.tools.gomoku.GomokuServer.adminCommand())

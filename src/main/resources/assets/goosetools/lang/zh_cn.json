@@ -899,7 +899,7 @@
   "intro.goosetools.act2.duel": "决出胜负",
   "screen.goosetools.update.channel_stable": "更新通道：正式版",
   "screen.goosetools.update.channel_alpha": "更新通道：Alpha 预发布版",
-  "screen.goosetools.update.channel_hint": "正式版通道只更新正式发布，Alpha 通道只更新预发布。点击切换，立即保存。",
+  "screen.goosetools.update.channel_hint": "正式版通道仅接收正式发布，Alpha 通道同时接收正式发布与预发布。点击切换，立即保存。",
   "intro.goosetools.counts.players": "当局玩家",
   "intro.goosetools.counts.geese": "鹅阵营",
   "intro.goosetools.counts.ducks": "鸭阵营",
@@ -1022,5 +1022,14 @@
   "marker.goosetools.tasks.category.series": "系列任务",
   "marker.goosetools.tasks.category.artisan": "精工任务",
   "item.task.sacrificebell": "牺牲铃",
-  "info.line.no_survivorswin": "无人生还"
+  "info.line.no_survivorswin": "无人生还",
+  "command.goosetools.modallowlist.list": "已放行的客户端模组（%s 个）：%s",
+  "command.goosetools.modallowlist.invalid_id": "无效的 Fabric 模组 ID：%s",
+  "command.goosetools.modallowlist.installed": "%s 已安装在本服，自动放行。",
+  "command.goosetools.modallowlist.already_added": "%s 已在客户端模组白名单中。",
+  "command.goosetools.modallowlist.already_removed": "%s 不在客户端模组白名单中。",
+  "command.goosetools.modallowlist.added": "已放行客户端模组 %s。",
+  "command.goosetools.modallowlist.removed": "已移除客户端模组白名单项 %s。",
+  "command.goosetools.modallowlist.save_failed": "无法保存客户端模组白名单。",
+  "command.goosetools.modallowlist.disabled": "本服未启用客户端模组白名单。"
 }

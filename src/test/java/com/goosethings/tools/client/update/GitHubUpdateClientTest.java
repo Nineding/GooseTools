@@ -53,10 +53,10 @@ class GitHubUpdateClientTest {
         return json;
     }
 
-    @Test void channelsNeverCompeteDespiteTheHigherStableBaseVersion() {
+    @Test void previewsAreOptionalAndNewerStableReleasesReachBothChannels() {
         var stable = release("1.15.1", false);
         var alpha = release("1.15.0+Alpha0.7", true);
-        assertTrue(GitHubUpdateClient.release(stable, "1.15.0+Alpha0.6", true, null).isEmpty());
+        assertTrue(GitHubUpdateClient.release(stable, "1.15.0+Alpha0.6", true, null).isPresent());
         assertTrue(GitHubUpdateClient.release(alpha, "1.15.0+Alpha0.6", true, null).isPresent());
         assertTrue(GitHubUpdateClient.release(alpha, "1.15.0", false, null).isEmpty());
         assertTrue(GitHubUpdateClient.release(stable, "1.15.0", false, null).isPresent());
@@ -65,10 +65,10 @@ class GitHubUpdateClientTest {
         assertTrue(GitHubUpdateClient.release(alpha, "1.15.0", false, null).isEmpty());
     }
 
-    @Test void channelSwitchCanLowerTheBaseVersionButSameChannelCannotDowngrade() {
+    @Test void onlyAnExplicitReturnToStableCanSelectAnOlderVersion() {
         var alpha = release("1.15.0+Alpha0.6", true);
         var stable = release("1.15.0", false);
-        assertTrue(GitHubUpdateClient.release(alpha, "1.15.1", true, null).isPresent());
+        assertTrue(GitHubUpdateClient.release(alpha, "1.15.1", true, null).isEmpty());
         assertTrue(GitHubUpdateClient.release(stable, "1.15.0+Alpha0.6", false, null).isPresent());
         assertTrue(GitHubUpdateClient.release(alpha, "1.15.0+Alpha0.7", true, null).isEmpty());
         assertTrue(GitHubUpdateClient.release(stable, "1.15.1", false, null).isEmpty());
@@ -98,6 +98,7 @@ class GitHubUpdateClientTest {
         assertTrue(GitHubUpdateClient.release(previous, "1.17.2", true, null).isEmpty());
         assertTrue(GitHubUpdateClient.release(previous, "1.17.2", true, "1.17.0+Alpha0.59").isPresent());
         assertTrue(GitHubUpdateClient.release(release("1.17.2+Alpha0.1", true), "1.17.2", true, null).isPresent());
+        assertTrue(GitHubUpdateClient.release(release("1.18.0", false), "1.17.2", true, null).isPresent());
     }
 
     @Test void rejectsForeignRepositoriesAndNonHttpsAddresses() {
