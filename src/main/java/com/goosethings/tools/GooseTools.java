@@ -8,6 +8,8 @@ import com.goosethings.tools.broadcast.BroadcastHudSync;
 import com.goosethings.tools.command.GooseToolsCommands;
 import com.goosethings.tools.dream.DreamStandInServer;
 import com.goosethings.tools.network.GooseToolsPayloads;
+import com.goosethings.tools.network.ClientModAdmission;
+import com.goosethings.tools.network.ClientModListPayloads;
 import com.goosethings.tools.map.TaskMarkerSync;
 import com.goosethings.tools.movement.AdventureNoClipService;
 import com.goosethings.tools.movement.ForcedFlightSync;
@@ -39,6 +41,8 @@ public final class GooseTools implements ModInitializer {
     public void onInitialize() {
         com.goosethings.tools.broodkeeper.BroodkeeperChick.register();
         GooseToolsPayloads.registerTypes();
+        ClientModListPayloads.register();
+        ClientModAdmission.register();
         com.goosethings.tools.seagull.SeagullFriesInteraction.register();
         com.goosethings.tools.regions.RegionDataServer.register();
         com.goosethings.tools.outfit.OutfitServer.register();

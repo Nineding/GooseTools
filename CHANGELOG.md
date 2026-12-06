@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.17.2 - 2026-12-05
+
+- Servers can require players to report their Fabric mod list before entering the world. On those servers, optional mods may be omitted, and the connection is refused if the client reports a mod ID absent from the server's installation.
+- Use this GooseTools version on the client and on every public Goose Goose Duck instance. Activating the check requires `config/goosetools/enforce-client-mod-allowlist` on each instance and a server restart.
+- Includes the presentation fixes from 1.17.0+Alpha0.59 and uses gameplay protocol 52. Clients on the previous stable or preview releases must update.
+- The updater keeps the installed unified release when the preview channel offers older versions.
+
 ## 1.17.0+Alpha0.59 - 2026-12-03
 
 - Hide the Astral spirit and Esper possession avatar from each other while both skills are active, including when borrowed by Seagull. Their physical bodies remain visible and interactable.

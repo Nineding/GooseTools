@@ -32,6 +32,7 @@ import java.util.zip.ZipFile;
 public final class GitHubUpdateClient {
     private static final String API = "https://api.github.com/repos/Nineding/GooseTools/releases";
     private static final String DOWNLOAD = "/Nineding/GooseTools/releases/download/";
+    private static final UpdateVersion FIRST_UNIFIED_RELEASE = UpdateVersion.parse("1.17.2");
     private static final long MAX_JAR = 64L * 1024 * 1024;
     private static final HttpClient HTTP = httpClient();
 
@@ -86,6 +87,9 @@ public final class GitHubUpdateClient {
             if (prerelease != alpha) return Optional.empty();
             UpdateVersion installed = UpdateVersion.parse(current);
             if(current.equals("1.16.0+Alpha0.1"))installed=UpdateVersion.parse("1.15.0+Alpha0.14");
+            if (installed.compareTo(FIRST_UNIFIED_RELEASE) >= 0 && parsed.compareTo(FIRST_UNIFIED_RELEASE) < 0) {
+                return Optional.empty();
+            }
             // Switching channels may select a lower base version (1.15.1 -> 1.15.0+Alpha).
             // Within the selected channel, never reinstall or downgrade an existing version.
             if ((installed.alphaMajor() != null) == alpha && parsed.compareTo(installed) <= 0) {
