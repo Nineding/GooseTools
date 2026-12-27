@@ -3,15 +3,21 @@ package com.goosethings.tools.network;
 import com.goosethings.tools.GooseTools;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.fabricmc.fabric.api.networking.v1.ClientboundConfigurationChannelEvents;
+import net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.network.ConfigurationTask;
+import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.permissions.Permissions;
 
 import java.io.IOException;
@@ -32,7 +38,9 @@ public final class ClientModAdmission {
     private static final int DISPLAY_LIMIT = 10;
     private static final ConfigurationTask.Type TASK_TYPE = new ConfigurationTask.Type("goosetools:mod_list");
     private static final long TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(10);
-    private static ClientModExceptions exceptions;
+    private static final Set<String> MOD_CHANNEL_NAMESPACES = Set.of("jade", "jei", "litematica", "syncmatica");
+    private static final Identifier LITEMATICA_CHANNEL = Identifier.fromNamespaceAndPath("servux", "litematics");
+    private static volatile ClientModExceptions exceptions;
     private static Set<String> installedMods = Set.of();
 
     private ClientModAdmission() { }
@@ -50,6 +58,10 @@ public final class ClientModAdmission {
         }
         GooseTools.LOGGER.info("Enforcing client mod allowlist ({} installed IDs, {} exception IDs)",
                 installedMods.size(), exceptions.allowed().size());
+        ClientboundConfigurationChannelEvents.REGISTER.register((handler, sender, server, channels) ->
+                rejectAdvertisedChannels(handler, channels));
+        ClientboundPlayChannelEvents.REGISTER.register((handler, sender, server, channels) ->
+                rejectAdvertisedChannels(handler, channels));
         ServerConfigurationConnectionEvents.BEFORE_CONFIGURE.register((handler, server) -> {
             if (!ServerConfigurationNetworking.canSend(handler, ClientModListPayloads.Request.TYPE)) {
                 handler.disconnect(Component.translatableWithFallback(
@@ -130,6 +142,58 @@ public final class ClientModAdmission {
         return ids.stream().filter(allowed.negate()).sorted().toList();
     }
 
+    static String unapprovedChannelMod(Identifier channel, Predicate<String> allowed) {
+        String mod = modForChannel(channel);
+        return mod != null && !allowed.test(mod) ? mod : null;
+    }
+
+    private static String modForChannel(Identifier channel) {
+        if (LITEMATICA_CHANNEL.equals(channel)) return "litematica";
+        String namespace = channel.getNamespace();
+        return MOD_CHANNEL_NAMESPACES.contains(namespace) ? namespace : null;
+    }
+
+    private static Predicate<String> allowedMods(ClientModExceptions configured) {
+        Set<String> allowedExceptions = configured.allowed();
+        return id -> installedMods.contains(id) || allowedExceptions.contains(id);
+    }
+
+    private static boolean rejectAdvertisedChannels(ServerCommonPacketListenerImpl handler, Iterable<Identifier> channels) {
+        ClientModExceptions configured = exceptions;
+        if (configured == null) return false;
+        Predicate<String> allowed = allowedMods(configured);
+        for (Identifier channel : channels) {
+            String mod = unapprovedChannelMod(channel, allowed);
+            if (mod != null) {
+                disconnectForChannel(handler, mod, "advertised");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean rejectPlayChannels(ServerGamePacketListenerImpl handler) {
+        return exceptions != null && rejectAdvertisedChannels(handler, ServerPlayNetworking.getSendable(handler));
+    }
+
+    public static boolean rejectIncomingChannel(ServerCommonPacketListenerImpl handler, Identifier channel) {
+        ClientModExceptions configured = exceptions;
+        if (configured == null) return false;
+        String mod = modForChannel(channel);
+        if (mod == null || installedMods.contains(mod) || configured.allowed().contains(mod)) return false;
+        disconnectForChannel(handler, mod, "received");
+        return true;
+    }
+
+    private static void disconnectForChannel(ServerCommonPacketListenerImpl handler, String mod, String evidence) {
+        if (!handler.isAcceptingMessages()) return;
+        GooseTools.LOGGER.info("Client mod admission denied for {}: {} channel for unapproved mod {}",
+                handler.getOwner().name(), evidence, mod);
+        handler.disconnect(Component.translatableWithFallback(
+                "disconnect.goosetools.unapproved_mod_channel",
+                "Remove the unapproved mod %s before joining this server.", mod));
+    }
+
     private static final class VerifyModsTask implements ConfigurationTask {
         private final ServerConfigurationPacketListenerImpl handler;
         private final UUID nonce = UUID.randomUUID();
@@ -153,6 +217,7 @@ public final class ClientModAdmission {
 
         @Override
         public boolean tick() {
+            if (!handler.isAcceptingMessages()) return false;
             List<String> ids = report.get();
             if (ids == null) {
                 if (System.nanoTime() - deadline >= 0) {
@@ -168,8 +233,7 @@ public final class ClientModAdmission {
                         "GooseTools sent an invalid mod list."));
                 return false;
             }
-            Set<String> exceptionsAtAdmission = exceptions.allowed();
-            List<String> extraMods = extraMods(ids, id -> installedMods.contains(id) || exceptionsAtAdmission.contains(id));
+            List<String> extraMods = extraMods(ids, allowedMods(exceptions));
             if (!extraMods.isEmpty()) {
                 String names = String.join(", ", extraMods.subList(0, Math.min(DISPLAY_LIMIT, extraMods.size())));
                 if (extraMods.size() > DISPLAY_LIMIT) names += ", …";
@@ -178,7 +242,10 @@ public final class ClientModAdmission {
                         "Remove these mods before joining this server (%s extra): %s", extraMods.size(), names));
                 return false;
             }
+            if (rejectAdvertisedChannels(handler, ServerConfigurationNetworking.getSendable(handler))) return false;
             ServerConfigurationNetworking.unregisterReceiver(handler, ClientModListPayloads.Report.TYPE.id());
+            GooseTools.LOGGER.info("Accepted reported client mod IDs for {}: {}", handler.getOwner().name(),
+                    ids.stream().sorted().toList());
             // Fabric must resume vanilla configuration after the early task finishes.
             handler.completeTask(TASK_TYPE);
             return false;
