@@ -42,7 +42,7 @@ public final class BlackoutWallGuide {
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.CROSSHAIR,
                 HUD_ID,
-                (graphics, delta) -> render(graphics));
+                graphics -> render(graphics));
     }
 
     public static void clear() {

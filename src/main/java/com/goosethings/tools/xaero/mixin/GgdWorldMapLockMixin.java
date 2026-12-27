@@ -94,7 +94,7 @@ public abstract class GgdWorldMapLockMixin {
                     ordinal = 0,
                     shift = At.Shift.BEFORE))
     private void ggd$lockCameraToCurrentMap(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+            GuiGraphicsExtractor graphics, CallbackInfo ci) {
         GameMapBounds bounds = ggd$currentBounds();
         if (bounds == null) {
             return;
@@ -124,10 +124,10 @@ public abstract class GgdWorldMapLockMixin {
             method = "extractRenderState",
             at = @At(
                     value = "INVOKE",
-                    target = "Lxaero/lib/client/gui/ScreenBase;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+                    target = "Lxaero/lib/client/gui/ScreenBase;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
                     shift = At.Shift.BEFORE))
     private void ggd$maskOutsideCurrentMap(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+            GuiGraphicsExtractor graphics, CallbackInfo ci) {
         GameMapBounds bounds = ggd$currentBounds();
         if (bounds == null || scale <= 0.0D) {
             return;
@@ -162,8 +162,8 @@ public abstract class GgdWorldMapLockMixin {
                 clippedTop,
                 clippedRight,
                 clippedBottom,
-                mouseX,
-                mouseY);
+                graphics.mouseX(),
+                graphics.mouseY());
     }
 
     private static double ggd$clampCameraCenter(

@@ -7,7 +7,7 @@ import com.goosethings.tools.network.GooseToolsPayloads;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -33,7 +33,7 @@ final class MeetingNameTagHud {
         int left = centerX - totalWidth / 2;
         int bottom = top + 11;
 
-        graphics.fill(RenderPipelines.GUI,
+        graphics.fill(net.minecraft.client.gui.GuiPipeline.DEFAULT,
                 left - 2, top - 2, left + totalWidth + 2, bottom + 1,
                 argb(0x000000, alpha * 0.34F));
         graphics.text(font, label, left, top + 1, argb(0xffffff, alpha), false);
@@ -63,7 +63,7 @@ final class MeetingNameTagHud {
         graphics.pose().pushMatrix();
         graphics.pose().translate(centerX, top);
         graphics.pose().scale(scale, scale);
-        graphics.fill(RenderPipelines.GUI, -width / 2 - 2, -2, -width / 2 + width + 2, 12, argb(0,alpha*87/255));
+        graphics.fill(net.minecraft.client.gui.GuiPipeline.DEFAULT, -width / 2 - 2, -2, -width / 2 + width + 2, 12, argb(0,alpha*87/255));
         graphics.text(minecraft.font, label, -width / 2, 1, argb(0xffffff,alpha), false);
         graphics.pose().popMatrix();
     }

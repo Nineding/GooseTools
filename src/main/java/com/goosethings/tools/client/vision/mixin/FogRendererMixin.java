@@ -20,6 +20,7 @@ public abstract class FogRendererMixin {
             DeltaTracker deltaTracker,
             float bossFog,
             ClientLevel level,
+            boolean underwater,
             CallbackInfoReturnable<FogData> callback) {
         VisionFogState.applyTo(callback.getReturnValue(), camera);
     }

@@ -4,7 +4,7 @@ import com.goosethings.tools.network.GooseToolsPayloads;
 import com.goosethings.tools.network.MandatoryHandshake;
 import com.goosethings.tools.mime.MimeControlSync;
 import com.goosethings.tools.dream.DreamAvatarServer;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -153,16 +153,16 @@ public final class ProjectionBodyServer {
         return Commands.literal("projection")
                 .then(Commands.literal("prepare")
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("kind", StringArgumentType.word())
-                                        .suggests((context, builder) -> {
+                                .then(Commands.argument("kind", StringArgument.word())
+                                        .suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, context, builder) -> {
                                             for (Kind kind : Kind.values()) {
                                                 builder.suggest(kind.commandName());
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(context -> prepare(
                                                 EntityArgument.getPlayer(context, "player"),
-                                                Kind.parse(StringArgumentType.getString(
+                                                Kind.parse(StringArgument.getString(
                                                         context, "kind"))) ? 1 : 0))))
                 .then(Commands.literal("commit")
                         .then(Commands.argument("player", EntityArgument.player())

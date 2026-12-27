@@ -43,7 +43,9 @@ public final class AiReportScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xF012171D);
         graphics.fill(12, 12, width - 12, height - 12, 0xFA0A1118);
         graphics.outline(12, 12, width - 24, height - 24, 0xFF36536A);
@@ -88,7 +90,7 @@ public final class AiReportScreen extends Screen {
                         : Component.translatableWithFallback(
                                 "screen.goosetools.ai.back_hint", "Esc: back to report history"),
                 MARGIN, height - 19, 0xFF78909E, false);
-        super.extractRenderState(graphics,mouseX,mouseY,partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

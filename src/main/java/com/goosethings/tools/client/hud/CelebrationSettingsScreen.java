@@ -19,11 +19,13 @@ public final class CelebrationSettingsScreen extends Screen {
         addRenderableWidget(Button.builder(Component.translatableWithFallback("gui.done","Done"),b->onClose()).bounds(x,y+119,230,20).build());
     }
     private void select(String id) {if(minecraft.getConnection()!=null) minecraft.getConnection().sendCommand("goosetools-celebration "+id);onClose();}
-    @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float p) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int x = g.mouseX(), y = g.mouseY();
+        float p = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         g.fill(0,0,width,height,0xF00D1726);g.centeredText(font,title,width/2,height/2-76,0xFFF0D69A);
         var hint=Component.translatableWithFallback("summary.goosetools.choose_hint","Choose owned actions in the lobby. Locked actions link to the web game shop.");
         g.textWithWordWrap(font,hint,width/2-115,height/2+42,230,0xFFABBED1);
-        super.extractRenderState(g,x,y,p);
+        super.extractRenderState(g);
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void onClose(){minecraft.gui.setScreen(parent);}

@@ -15,7 +15,8 @@
     "HudMeetingAlertMixin",
     "LocalPlayerMeetingAlertMixin",
     "NametagEntityRendererMixin",
-    "GuiRenderPipelinesAccessor",
+    "SkinPixelsMixin",
+    "MapSlideshowMixin",
     "ResultPictureOutlineMixin"
   ],
   "injectors": {

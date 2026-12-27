@@ -33,8 +33,7 @@ public final class RegionDataServer {
         });
         // Keep the optional datapack entry parseable when the editor is not installed.
         if(!FabricLoader.getInstance().isModLoaded("mapregioneditor"))CommandRegistrationCallback.EVENT.register((d,a,e)->d.register(Commands.literal("ggd-region")
-            .requires(s->s.getEntity() instanceof ServerPlayer p&&p.entityTags().contains("Debugger"))
-            .executes(c->{c.getSource().sendFailure(Component.translatableWithFallback("region.mapregioneditor.missing","Install Map Region Editor on the client and server to edit world regions."));return 0;})));
+            .executes(c->{if (!(c.getSource().getEntity() instanceof ServerPlayer p) || !p.entityTags().contains("Debugger")) return 0;c.getSource().sendFailure(Component.translatableWithFallback("region.mapregioneditor.missing","Install Map Region Editor on the client and server to edit world regions."));return 0;})));
     }
     private void refresh(){
         Path folder=server.getWorldPath(LevelResource.ROOT).resolve("data"),file=folder.resolve("map_regions.json");

@@ -36,7 +36,7 @@ public final class ChapelAmbienceClient {
     private static final Map<String,Loop> owned=new HashMap<>();
     private static final Map<SoundInstance,Integer> music=new IdentityHashMap<>();
     private static final Set<String> missing=new HashSet<>();
-    private static final SoundEventListener LISTENER=(sound,event,range)->Minecraft.getInstance().execute(()->heard(sound));
+    private static final SoundEventListener LISTENER=(sound,event,range,streaming)->Minecraft.getInstance().execute(()->heard(sound));
     private static SoundManager manager;private static Object level;
     private static String selected;private static int ticks,quietUntil;
     private ChapelAmbienceClient() {}

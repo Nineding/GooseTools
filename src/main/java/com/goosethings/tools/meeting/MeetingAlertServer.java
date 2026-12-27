@@ -3,7 +3,7 @@ package com.goosethings.tools.meeting;
 import com.goosethings.tools.network.GooseToolsPayloads;
 import com.goosethings.tools.intro.PresentationAppearance;
 import com.goosethings.tools.nametag.DisguiseIdentityPolicy;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
@@ -46,10 +46,10 @@ public final class MeetingAlertServer {
                                         context.getSource(),
                                         EntityArgument.getPlayer(context, "victim")))))
                 .then(Commands.literal("report-slot")
-                        .then(Commands.argument("slot", StringArgumentType.word())
+                        .then(Commands.argument("slot", StringArgument.word())
                                 .executes(context -> sendReportBySeat(
                                         context.getSource(),
-                                        StringArgumentType.getString(context, "slot")))));
+                                        StringArgument.getString(context, "slot")))));
     }
 
     private static int sendBell(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

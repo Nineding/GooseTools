@@ -368,7 +368,7 @@ public final class DreamStandInClient {
             pose = DreamStandInClient.pose(next.pose());
             if (model != null && next.kind() == GooseToolsPayloads.DreamStandIn.LIVE_AVATAR) {
                 model.moveOrInterpolateTo(new Vec3(next.x(), next.y(), next.z()), yRot, xRot);
-                if (!DreamAvatarClient.controls(model)) model.lerpHeadTo(headRot, 3);
+                if (!DreamAvatarClient.controls(model)) model.lerpHeadTo(headRot);
             }
         }
 

@@ -2,7 +2,7 @@ package com.goosethings.tools.vision;
 
 import com.goosethings.tools.camera.CameraService;
 import com.goosethings.tools.network.GooseToolsPayloads;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -38,7 +38,7 @@ public final class WitchDoctorVision {
                 .then(Commands.literal("target")
                         .then(Commands.argument("viewer", EntityArgument.player())
                                 .then(Commands.argument("target", EntityArgument.player())
-                                        .then(Commands.argument("highlighted", BoolArgumentType.bool())
+                                        .then(Commands.argument("highlighted", BooleanArgument.bool())
                                                 .executes(WitchDoctorVision::executeTarget)))))
                 .then(Commands.literal("clear")
                         .then(Commands.argument("viewer", EntityArgument.player())
@@ -54,7 +54,7 @@ public final class WitchDoctorVision {
             return 0;
         }
         ServerPlayNetworking.send(viewer, new GooseToolsPayloads.WitchDoctorTargetS2C(
-                true, target.getUUID().toString(), BoolArgumentType.getBool(context, "highlighted")));
+                true, target.getUUID().toString(), BooleanArgument.getBool(context, "highlighted")));
         return 1;
     }
 

@@ -107,7 +107,7 @@ public final class PostgameSummaryScreen extends Screen implements ProtectedInpu
     }
     private void updateButtons() {
         advanceButton.setMessage(rosterPage?tr("close","Close"):tr("next","Next page"));
-        backButton.visible=rosterPage;
+        backButton.setVisible(rosterPage);
     }
     @Override public void tick() {
         if(minecraft.player==null||minecraft.level==null) {minecraft.gui.setScreen(null);return;}
@@ -118,12 +118,12 @@ public final class PostgameSummaryScreen extends Screen implements ProtectedInpu
             if(state.level()>soundedLevel) {
                 soundedLevel=state.level();levelFlash=1;
                 if(levelSound!=null) minecraft.getSoundManager().stop(levelSound);
-                levelSound=SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP,1.2F,.4F);
+                levelSound=SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvents.PLAYER_LEVELUP),1.2F,.4F);
                 minecraft.getSoundManager().play(levelSound);
                 nextXpSound=seconds()+.24;
             } else if(fraction>0&&fraction<1&&seconds()>=nextXpSound) {
                 if(xpSound!=null) minecraft.getSoundManager().stop(xpSound);
-                xpSound=SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP,.85F+(float)fraction*.55F,.16F);
+                xpSound=SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvents.EXPERIENCE_ORB_PICKUP),.85F+(float)fraction*.55F,.16F);
                 minecraft.getSoundManager().play(xpSound);
                 nextXpSound=seconds()+.18;
             }
@@ -158,13 +158,15 @@ public final class PostgameSummaryScreen extends Screen implements ProtectedInpu
         long groups=payload.scoreboard().players().stream().map(SummaryRoster.Entry::faction).distinct().count();
         return Math.max(0,payload.scoreboard().players().size()*26+groups*20-188);
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float partial) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float partial = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         double time=seconds(); float s=scale(),x0=ox(),y0=oy();
         g.fillGradient(0,0,width,height,0xFF111C30,0xFF050A14);
         g.pose().pushMatrix();g.pose().translate(x0,y0);g.pose().scale(s,s);
         if(rosterPage) {
             drawRoster(g); g.pose().popMatrix();
-            super.extractRenderState(g,mouseX,mouseY,partial); return;
+            super.extractRenderState(g); return;
         }
         // Restrained stage beams and inset panels leave the model as the focal point.
         for(int i=0;i<24;i++) {
@@ -196,7 +198,7 @@ public final class PostgameSummaryScreen extends Screen implements ProtectedInpu
         centered(g,tr("index","Index %s  ·  %s",payload.spotlightIndex(),gradeSymbol(payload.spotlightIndex())),171,316,.95F,0xFF91A7BD);
         drawGrowth(g);
         g.pose().popMatrix();
-        super.extractRenderState(g,mouseX,mouseY,partial);
+        super.extractRenderState(g);
         float opacity=(float)Math.max(0,1-time/.5);
         if(opacity>0) {g.nextStratum();g.fill(0,0,width,height,Math.round(opacity*255)<<24);}
     }
@@ -260,9 +262,11 @@ public final class PostgameSummaryScreen extends Screen implements ProtectedInpu
             super(Math.round(ox()+x*scale()),Math.round(oy()+325*scale()),Math.round(w*scale()),
                     Math.round(22*scale()),message,press,DEFAULT_NARRATION);
         }
-        @Override protected void extractContents(GuiGraphicsExtractor g,int mouseX,int mouseY,float partial) {
-            g.fill(getX(),getY(),getRight(),getBottom(),isHoveredOrFocused()?0xFF36546C:0xFF233B50);
-            g.outline(getX(),getY(),getWidth(),getHeight(),isHoveredOrFocused()?0xFFE9D9B0:0xFF587488);
+        @Override protected void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float partial = g.deltaTracker().getGameTimeDeltaPartialTick(false);
+            g.fill(getX(),getY(),getRight(),getBottom(),(isHovered() || isFocused())?0xFF36546C:0xFF233B50);
+            g.outline(getX(),getY(),getWidth(),getHeight(),(isHovered() || isFocused())?0xFFE9D9B0:0xFF587488);
             centered(g,getMessage(),getX()+getWidth()/2F,getY()+7*scale(),.9F*scale(),0xFFE8F0F8);
         }
     }

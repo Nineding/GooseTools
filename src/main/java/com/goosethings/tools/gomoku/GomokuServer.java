@@ -2,7 +2,7 @@ package com.goosethings.tools.gomoku;
 
 import com.goosethings.tools.GooseTools;
 import com.goosethings.tools.boardgame.*;
-import com.mojang.brigadier.arguments.LongArgumentType;
+import net.minecraft.commands.arguments.LongArgument;
 import com.goosethings.tools.game.GameServer;
 import com.goosethings.tools.network.MandatoryHandshake;
 import com.goosethings.tools.task.TaskServer;
@@ -73,14 +73,14 @@ public final class GomokuServer {
         ServerTickEvents.END_SERVER_TICK.register(GomokuServer::tick);
     }
     public static LiteralArgumentBuilder<CommandSourceStack> playerCommand() {
-        return Commands.literal("gomoku").requires(s -> s.getEntity() instanceof ServerPlayer)
+        return Commands.literal("gomoku")
                 .executes(c -> open(c.getSource().getPlayerOrException(), -1));
     }
     public static LiteralArgumentBuilder<CommandSourceStack> boardCommand() {
-        return Commands.literal("boardgames").requires(s -> s.getEntity() instanceof ServerPlayer)
+        return Commands.literal("boardgames")
                 .executes(c -> open(c.getSource().getPlayerOrException(), -1))
-                .then(Commands.literal("accept").then(Commands.argument("invite", LongArgumentType.longArg(1)).executes(c -> answerChat(c.getSource().getPlayerOrException(), LongArgumentType.getLong(c, "invite"), true))))
-                .then(Commands.literal("decline").then(Commands.argument("invite", LongArgumentType.longArg(1)).executes(c -> answerChat(c.getSource().getPlayerOrException(), LongArgumentType.getLong(c, "invite"), false))));
+                .then(Commands.literal("accept").then(Commands.argument("invite", LongArgument.longArg(1)).executes(c -> answerChat(c.getSource().getPlayerOrException(), LongArgument.getLong(c, "invite"), true))))
+                .then(Commands.literal("decline").then(Commands.argument("invite", LongArgument.longArg(1)).executes(c -> answerChat(c.getSource().getPlayerOrException(), LongArgument.getLong(c, "invite"), false))));
     }
     private static int answerChat(ServerPlayer player, long id, boolean accept) {
         if (!connected(player)) return 0;

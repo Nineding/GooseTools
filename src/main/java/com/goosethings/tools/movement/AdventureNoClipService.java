@@ -2,7 +2,7 @@ package com.goosethings.tools.movement;
 
 import com.goosethings.tools.GooseTools;
 import com.goosethings.tools.network.GooseToolsPayloads;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -53,10 +53,10 @@ public final class AdventureNoClipService {
     public static LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("noclip")
                 .then(Commands.argument("players", EntityArgument.players())
-                        .then(Commands.argument("enabled", BoolArgumentType.bool())
+                        .then(Commands.argument("enabled", BooleanArgument.bool())
                                 .executes(context -> setEnabled(
                                         EntityArgument.getPlayers(context, "players"),
-                                        BoolArgumentType.getBool(context, "enabled")))));
+                                        BooleanArgument.getBool(context, "enabled")))));
     }
 
     public static int setEnabled(Collection<ServerPlayer> players, boolean enabled) {

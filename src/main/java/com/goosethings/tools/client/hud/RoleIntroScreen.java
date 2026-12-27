@@ -4,7 +4,7 @@ import com.goosethings.tools.client.input.ProtectedInputScreen;
 import com.goosethings.tools.intro.RoleIntroCatalog;
 import com.goosethings.tools.intro.RoleIntroMap;
 import com.goosethings.tools.intro.RoleIntroAct;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import com.goosethings.tools.intro.RoleIntroArtwork;
 import com.goosethings.tools.GooseTools;
 import com.goosethings.tools.intro.RoleIntroPayload;
@@ -18,7 +18,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.goosethings.tools.client.RuntimeImages;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -96,7 +96,9 @@ public final class RoleIntroScreen extends Screen implements ProtectedInputScree
         lightTextures.clear(); textureReady = false;
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float partialTick = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         long elapsed = System.nanoTime() - started;
         float brightness = RoleIntroScene.brightness(elapsed);
         float expansion = spectator() ? Math.clamp(elapsed/1_400_000_000F,0,1) : RoleIntroScene.expansion(elapsed);
@@ -139,7 +141,7 @@ public final class RoleIntroScreen extends Screen implements ProtectedInputScree
         int x=0;
         for (int i=0;i<4;i++) {
             Identifier icon = Identifier.fromNamespaceAndPath("goosetools","textures/gui/match_counts/"+keys[i]+".png");
-            g.blit(RenderPipelines.GUI_TEXTURED,icon,x,-2,0,0,14,14,16,16,16,16,alphaColor(0xFFFFFF,rosterOpacity));
+            g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,icon,x,-2,0,0,14,14,16,16,16,16,alphaColor(0xFFFFFF,rosterOpacity));
             x+=20;
             g.text(font,labels[i],x,1,alphaColor(0xDBE6DE,rosterOpacity),true);
             x+=font.width(labels[i])+8;
@@ -358,7 +360,7 @@ public final class RoleIntroScreen extends Screen implements ProtectedInputScree
         var box = artworkBounds;
         if (box.width() > 0 && box.height() > 0)
             // Destination size and source texture size are separate; preserve the icon aspect ratio.
-            g.blit(RenderPipelines.GUI_TEXTURED,ARTWORK,box.left(),box.top(),0,0,
+            g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,ARTWORK,box.left(),box.top(),0,0,
                     box.width(),box.height(),artworkWidth,artworkHeight,artworkWidth,artworkHeight,
                     alphaColor(0xFFFFFF,RoleIntroAct.keepRoleArtwork(payload.theme())?1:textOpacity));
     }
@@ -383,7 +385,7 @@ public final class RoleIntroScreen extends Screen implements ProtectedInputScree
         }
     }
     private void blitMotif(GuiGraphicsExtractor g, Identifier image, int source, int x, int y, int size, float alpha) {
-        g.blit(RenderPipelines.GUI_TEXTURED,image,x,y,0,0,size,size,source,source,source,source,alphaColor(0xFFFFFF,alpha));
+        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,image,x,y,0,0,size,size,source,source,source,source,alphaColor(0xFFFFFF,alpha));
     }
 
     private void prepareArtwork() {
@@ -404,7 +406,7 @@ public final class RoleIntroScreen extends Screen implements ProtectedInputScree
                 int tint = RoleIntroScene.stageTint(payload.theme(), payload.role());
                 for (int y = 0; y < imageHeight; y++) for (int x = 0; x < imageWidth; x++)
                     image.setPixel(x, y, RoleIntroArtwork.litPixel(image.getPixel(x, y), tint));
-                minecraft.getTextureManager().register(ARTWORK, new DynamicTexture(() -> "GooseTools role artwork", image));
+                RuntimeImages.register(ARTWORK, image);
                 image = null; // The texture manager owns the image from this point.
                 artworkWidth = imageWidth; artworkHeight = imageHeight;
                 return;
@@ -429,7 +431,7 @@ public final class RoleIntroScreen extends Screen implements ProtectedInputScree
         NativeImage image = new NativeImage(320,180,false);
         for (int y=0;y<180;y++) for(int x=0;x<320;x++) image.setPixel(x,y,
                 RoleIntroScene.stagePixel(payload.theme(),payload.role(),x/319.0,y/179.0,frame/(float)(LIGHT_FRAMES-1),smallTeammates));
-        minecraft.getTextureManager().register(texture,new DynamicTexture(() -> "GooseTools opening light",image));
+        RuntimeImages.register(texture, image);
         lightTextures.add(texture);
     }
 }

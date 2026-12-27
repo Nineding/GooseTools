@@ -33,11 +33,13 @@ public final class PowerStationScreen extends Screen implements ProtectedInputSc
     }
     public void apply(PowerStationPackets.State next){if(next.sessionId()!=open.sessionId())return;
         if(state!=null&&next.state().stage()!=state.stage()){current.setFocused(false);apparent.setFocused(false);dragging=-1;}
-        if(lastEvent>=0&&next.state().event()!=lastEvent){localError=false;minecraft.getSoundManager().play(SimpleSoundInstance.forUI(next.state().feedback()==PowerStationSession.READY||next.state().stage()==4?SoundEvents.NOTE_BLOCK_PLING:SoundEvents.UI_BUTTON_CLICK,1));}
+        if(lastEvent>=0&&next.state().event()!=lastEvent){localError=false;minecraft.getSoundManager().play(SimpleSoundInstance.forUI(next.state().feedback()==PowerStationSession.READY||next.state().stage()==4?SoundEvents.NOTE_BLOCK_PLING:SoundEvents.UI_BUTTON_CLICK,1,0.25F));}
         state=next.state();lastEvent=state.event();receivedAt=now();
     }
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float dt){
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float dt = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         Transform t=transform();double mx=t.localX(mouseX),my=t.localY(mouseY);
         g.fill(0,0,width,height,0xDC10181C);g.pose().pushMatrix();g.pose().translate((float)t.x,(float)t.y);g.pose().scale((float)t.scale,(float)t.scale);
         panel(g,0,0,600,430,0xFF26353D);g.fill(8,8,592,47,0xFF15262D);g.text(font,getTitle(),18,15,INK,false);
@@ -69,7 +71,7 @@ public final class PowerStationScreen extends Screen implements ProtectedInputSc
     private void calculate(GuiGraphicsExtractor g,double mx,double my,float dt){
         wrapped(g,text("calc_help","Calculate line current and apparent power. Select the smallest capacity meeting the 15% reserve."),226,105,337,MUTED);
         g.text(font,text("current","Line current / A"),280,145,INK,false);g.text(font,text("apparent","Apparent power / kVA"),280,196,INK,false);
-        current.extractRenderState(g,(int)mx,(int)my,dt);apparent.extractRenderState(g,(int)mx,(int)my,dt);
+        current.extractRenderState(g);apparent.extractRenderState(g);
         g.text(font,text("capacity","Rated capacity / kVA"),228,247,INK,false);
         for(int i=0;i<5;i++)button(g,228+i*67,263,61,25,Component.literal(Integer.toString(PowerStationSession.CAPACITIES[i])),mx,my,capacity==i);
         button(g,280,306,180,29,text("check","Check settings"),mx,my,false);

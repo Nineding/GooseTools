@@ -8,11 +8,14 @@ customskinloader
 customskinloader-bootstrap
 emlib
 euphoria_patcher
+fancymenu
 immediatelyfast
 io_github_douira_glsl-transformer
 iris
+konkrete
 lithium
 mcwifipnp
+melody
 mixinextras
 modernfix
 modmenu

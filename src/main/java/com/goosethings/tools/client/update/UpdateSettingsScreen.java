@@ -67,7 +67,9 @@ public final class UpdateSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xED10161D);
         graphics.text(font, title, width / 2 - font.width(title) / 2, height / 2 - 70, 0xFFFFFFFF, false);
         int y = height / 2 + 90;
@@ -75,7 +77,7 @@ public final class UpdateSettingsScreen extends Screen {
             graphics.text(font, line, width / 2 - Math.min(420, width - 40) / 2, y, 0xFFC8D7DF, false);
             y += font.lineHeight + 2;
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override public void onClose() { Minecraft.getInstance().setScreenAndShow(parent); }

@@ -25,7 +25,9 @@ import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.GameRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -92,12 +94,14 @@ public final class CameraSceneRenderer implements AutoCloseable {
         cameraProjection.setupPerspective(.05F, CameraLimits.FAR_PLANE,
                 CameraLimits.VERTICAL_FOV_DEGREES, CameraLimits.RENDER_WIDTH, CameraLimits.RENDER_HEIGHT);
         texture = Identifier.fromNamespaceAndPath(GooseTools.MOD_ID, "camera/" + UUID.randomUUID());
-        mc.getTextureManager().register(texture, new TargetTexture(target));
+        mc.getTextureManager().registerProvider(texture, new ExternalTextureProvider(
+                new TextureResources(target.getColorTexture(), target.getColorTextureView(),
+                        RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))));
         // World text normally opts into the 26.3 OIT path. A monitor framebuffer is already
         // opaque and must be sampled directly into the level target, so retain the compatible
         // vertex format/shader without registering this RenderType for OIT composition.
         screenRenderType = RenderType.create("goosetools_camera_screen",
-                RenderSetup.builder(RenderPipelines.TEXT)
+                RenderSetup.nonOitBuilder(RenderPipelines.text(new RenderPipelines.TextParameters(net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant.WORLD, null)))
                         .withTexture("Sampler0", texture)
                         .useLightmap()
                         .createRenderSetup());
@@ -167,7 +171,7 @@ public final class CameraSceneRenderer implements AutoCloseable {
             drawActors(scene);
             try (var prepared = features.prepareFrame(submits);
                  var pass = encoder.createRenderPass(
-                         () -> "GooseTools camera scene", target.getColorTextureView(), Optional.empty(),
+                         () -> "GooseTools camera scene", RenderPassLayouts.COLOR_DEPTH, target.getColorTextureView(), Optional.empty(),
                          target.getDepthTextureView(), OptionalDouble.empty())) {
                 FeatureRenderDispatcher.renderAllFeatures(pass, prepared);
             }
@@ -230,7 +234,7 @@ public final class CameraSceneRenderer implements AutoCloseable {
                         (sky & 0xff) / 255.0F,
                         1.0F),terrainTarget.getDepthTexture(),REVERSED_Z_DEPTH_CLEAR);
         try (var pass = encoder.createRenderPass(
-                () -> "GooseTools camera terrain bake",terrainTarget.getColorTextureView(),Optional.empty(),
+                () -> "GooseTools camera terrain bake", RenderPassLayouts.COLOR_DEPTH, terrainTarget.getColorTextureView(),Optional.empty(),
                 terrainTarget.getDepthTextureView(),OptionalDouble.empty())) {
             geometry.draw(pass);
         }
@@ -275,6 +279,7 @@ public final class CameraSceneRenderer implements AutoCloseable {
         var d = scene.camera;
         var renderer = buildingBlocks;
         var fluids = buildingFluids;
+        PoseStack blockPose = new PoseStack();
         var pos = new BlockPos.MutableBlockPos();
         while (buildCursor < CameraLimits.CELLS && System.nanoTime() < deadline) {
                 int ordinal = buildCursor++;
@@ -285,16 +290,28 @@ public final class CameraSceneRenderer implements AutoCloseable {
                 var state = scene.getBlockState(pos);
                 if (state.hasBlockEntity() && state.getRenderShape() == RenderShape.INVISIBLE) buildingSpecialBlocks.add(pos.immutable());
                 if (!state.getFluidState().isEmpty()) {
-                    fluids.tesselate(scene,pos,layer -> new OffsetVertexConsumer(
-                            buildingGeometry.getBuffer(layer),
-                            (float)((pos.getX() & ~15)-d.x()),(float)((pos.getY() & ~15)-d.y()),
-                            (float)((pos.getZ() & ~15)-d.z())),state,state.getFluidState());
+                    fluids.tesselate(scene, pos, (layer, x0, y0, z0, quad, tint, brightness, light) -> {
+                        // Fluid quads have no materialInfo. Their vertices are section-local.
+                        var vertices = buildingGeometry.getBuffer(layer);
+                        int color = net.minecraft.util.ARGB.scaleRGB(tint, (short)brightness);
+                        for (int i = 0; i < 4; ++i) {
+                            var at = quad.position(i);
+                            long uv = quad.packedUV(i);
+                            vertices.addVertex((float)(pos.getX() - d.x()) + at.x(),
+                                    (float)(pos.getY() - d.y()) + at.y(), (float)(pos.getZ() - d.z()) + at.z())
+                                    .setColor(color).setUv(net.minecraft.client.model.geom.builders.UVPair.unpackU(uv),
+                                            net.minecraft.client.model.geom.builders.UVPair.unpackV(uv)).setLight(light);
+                        }
+                    }, state, state.getFluidState());
                 }
                 if (state.isAir() || state.getRenderShape() != RenderShape.MODEL) continue;
                 var model = mc.getModelManager().getBlockStateModelSet().get(state);
                 renderer.tesselateBlock((qx,qy,qz,quad,instance) -> {
                     ChunkSectionLayer layer = quad.materialInfo().layer();
-                    buildingGeometry.getBuffer(layer).putBlockBakedQuad(qx,qy,qz,quad,instance);
+                    blockPose.pushPose();
+                    blockPose.translate(qx, qy, qz);
+                    buildingGeometry.getBuffer(layer).putBakedQuad(blockPose.last(), quad, instance);
+                    blockPose.popPose();
                 }, (float)(pos.getX()-d.x()), (float)(pos.getY()-d.y()), (float)(pos.getZ()-d.z()),
                         scene,pos,state,model,state.getSeed(pos));
             }
@@ -456,12 +473,5 @@ public final class CameraSceneRenderer implements AutoCloseable {
     }
     private static final class FixedCamera extends Camera {
         void configure(CameraDefinition c) { setPosition(c.x(),c.y(),c.z()); setRotation(c.yaw(),c.pitch()); }
-    }
-    private static final class TargetTexture extends AbstractTexture {
-        TargetTexture(TextureTarget target) {
-            texture = target.getColorTexture(); textureView = target.getColorTextureView();
-            sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        }
-        @Override public void close() { /* RenderTarget owns these textures. */ }
     }
 }

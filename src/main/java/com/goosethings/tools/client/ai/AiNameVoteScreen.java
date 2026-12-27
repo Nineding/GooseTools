@@ -40,7 +40,9 @@ public final class AiNameVoteScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xF212171D);
         int panelLeft = Math.max(12, width / 2 - 250);
         int panelRight = Math.min(width - 12, width / 2 + 250);

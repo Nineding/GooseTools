@@ -4,7 +4,7 @@ import com.goosethings.tools.client.nametag.NameTagClientState;
 import com.goosethings.tools.marker.PlayerMarkerCatalog;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
@@ -42,9 +42,9 @@ public final class PlayerMarkerItemDecorator {
         }
         int left = x + 16 - CARD_SIZE;
         int top = y + 16 - CARD_SIZE;
-        graphics.fill(RenderPipelines.GUI, left - 1, top - 1, left + CARD_SIZE, top + CARD_SIZE,
+        graphics.fill(net.minecraft.client.gui.GuiPipeline.DEFAULT, left - 1, top - 1, left + CARD_SIZE, top + CARD_SIZE,
                 0xE6000000);
-        graphics.fill(RenderPipelines.GUI, left, top, left + CARD_SIZE, top + CARD_SIZE,
+        graphics.fill(net.minecraft.client.gui.GuiPipeline.DEFAULT, left, top, left + CARD_SIZE, top + CARD_SIZE,
                 0xE6000000 | marker.style().cardRgb());
         graphics.blit(texture,
                 left + 1, top + 1,

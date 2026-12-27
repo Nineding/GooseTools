@@ -1,8 +1,8 @@
 package com.goosethings.tools.client.shader;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 public final class IrisOutlinePass {
     private static final boolean IRIS_LOADED = FabricLoader.getInstance().isModLoaded("iris");
@@ -22,6 +22,6 @@ public final class IrisOutlinePass {
 
     public static boolean shouldSkip(RenderPipeline pipeline) {
         // Iris's world shader would bind the scene framebuffer before the next outline batch.
-        return drawingWithShaderPack && pipeline == RenderPipelines.ENTITY_TRANSLUCENT;
+        return drawingWithShaderPack && pipeline == RenderPipelines.entity(new RenderPipelines.EntityParameters(net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant.TRANSLUCENT, null));
     }
 }

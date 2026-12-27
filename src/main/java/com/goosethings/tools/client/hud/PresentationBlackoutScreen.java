@@ -44,17 +44,19 @@ public final class PresentationBlackoutScreen extends Screen implements Protecte
         if ((minecraft.level == null || minecraft.player == null || System.nanoTime() - started > 30_000_000_000L)
                 && minecraft.gui.screen() == this) minecraft.gui.setScreen(null);
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float partial) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int x = g.mouseX(), y = g.mouseY();
+        float partial = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         float opacity = PresentationTransition.blackOpacity(System.nanoTime()-started, ending);
         if (opacity >= 1) releaseBackdrop();
-        else if (backdrop != null) backdrop.extractRenderState(g, x, y, partial);
+        else if (backdrop != null) backdrop.extractRenderState(g);
         g.nextStratum();
         g.fill(0, 0, width, height, Math.round(opacity*255) << 24);
         if (!ending) {
             // Existing translated tellraws, map sprites and scores remain above the cover.
             g.nextStratum();
             var hud = minecraft.gui.hud;
-            hud.getChat().extractRenderState(g, font, hud.getGuiTicks(), x, y, ChatComponent.DisplayMode.BACKGROUND, false);
+            hud.getChat().extractRenderState(g, font, hud.getGuiTicks(), ChatComponent.DisplayMode.BACKGROUND, false);
         }
     }
     private void releaseBackdrop() {

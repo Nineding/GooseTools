@@ -20,7 +20,7 @@ final class CameraGeometry implements AutoCloseable {
     public VertexConsumer getBuffer(ChunkSectionLayer layer) {
         return builders.computeIfAbsent(layer,l -> {
             var memory=new ByteBufferBuilder(786432);
-            return new Builder(memory,new BufferBuilder(memory,PrimitiveTopology.QUADS,l.vertexFormat()));
+            return new Builder(memory,new BufferBuilder(memory,PrimitiveTopology.QUADS,DefaultVertexFormat.BLOCK));
         }).vertices();
     }
     void upload() {
@@ -56,11 +56,11 @@ final class CameraGeometry implements AutoCloseable {
         var auto=RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
         RenderSystem.bindDefaultUniforms(pass);
         pass.setUniform("DynamicTransforms",transform);
-        pass.setUniform("Sampler0",atlas.getTextureView(),atlas.getSampler());
+        pass.setUniform("Sampler0",atlas.textureView(),atlas.sampler());
         pass.setUniform("Sampler2",mc.gameRenderer.lightmap(),lightSampler);
         for(var mesh:meshes) {
             var indices=auto.getBuffer(mesh.indices());
-            pass.setPipeline(RenderSystem.getCompiledPipeline(CameraRenderPipelines.forLayer(mesh.layer())));
+            pass.setPipeline(RenderSystem.getCompiledPipeline(CameraRenderPipelines.forLayer(mesh.layer()), pass.activeSubpass()));
             pass.setVertexBuffer(0,mesh.vertices().slice());pass.setIndexBuffer(indices,auto.type());
             // RenderPearl 26.3: indexCount, instanceCount, firstIndex, vertexOffset, firstInstance.
             pass.drawIndexed(mesh.indices(),1,0,0,0);

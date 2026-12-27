@@ -55,7 +55,7 @@ public final class GomokuClient {
                     if (matchesKey(event)) { open(); return false; } return true;
                 });
         });
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("goosetools", "board_countdown"), (g, delta) -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("goosetools", "board_countdown"), g -> {
             Minecraft mc = Minecraft.getInstance();
             if (view == null || view.group() == 0 || view.position().id() == 0 || view.position().outcome() != 0 || mc.gui.screen() instanceof GomokuScreen || !presentationAllowed()) return;
             int w = Math.min(206, mc.getWindow().getGuiScaledWidth() - 16);
@@ -101,8 +101,8 @@ public final class GomokuClient {
                     .bounds(Math.max(8, screen.width - 112), 8, 104, 20).build();
             Screens.getWidgets(screen).add(button); launchers.put(screen, button);
         }
-        button.visible = view != null && view.group() != 0 && presentationAllowed();
-        button.active = button.visible;
+        button.setVisible(view != null && view.group() != 0 && presentationAllowed());
+        button.active = button.isVisible();
     }
     public static void open() {
         if (!presentationAllowed() || !ClientPlayNetworking.canSend(BoardPackets.Action.TYPE)) return;

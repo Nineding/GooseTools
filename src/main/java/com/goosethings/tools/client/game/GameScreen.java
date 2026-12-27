@@ -70,7 +70,9 @@ public final class GameScreen extends Screen implements com.goosethings.tools.cl
         if (state == null || state.phase() != GameSession.RUNNING || type != GameType.PONG) return;
         if (keyboardPaddle != 0) { paddleTarget = Math.clamp(paddleTarget + keyboardPaddle * 17, 22, 218); send(GameSession.POINT, 0, 0, paddleTarget); }
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float partialTick = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         g.fill(0, 0, width, height, 0xDC111518);
         Transform t = transform(); g.pose().pushMatrix(); g.pose().translate((float) t.x, (float) t.y); g.pose().scale((float) t.scale, (float) t.scale);
         double mx = t.x(mouseX), my = t.y(mouseY); pointerX = mx; pointerY = my;
@@ -433,7 +435,7 @@ public final class GameScreen extends Screen implements com.goosethings.tools.cl
     private void sound(GameSoundCues.Cue cue) {
         if (minecraft == null || closing) return;
         SoundEvent event = SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("goosetools", "game." + cue.path()));
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(event, 1.0F, 0.85F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(event), 1.0F, 0.85F));
     }
     private Component text(String key, String fallback, Object... args) { return Component.translatableWithFallback("game.goosetools.ui." + key, fallback, args); }
     private void center(GuiGraphicsExtractor g, Component s, int x, int y, int ink) { g.text(font, s, x - font.width(s) / 2, y, ink, false); }

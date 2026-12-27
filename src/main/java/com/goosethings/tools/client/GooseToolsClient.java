@@ -35,6 +35,7 @@ public final class GooseToolsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.goosethings.tools.client.menu.TitleMovie.register();
         com.goosethings.tools.client.broodkeeper.BroodkeeperChickRenderer.register();
         com.goosethings.tools.client.fairplay.ClientFairPlayGuard.register();
         com.goosethings.tools.client.animation.ResultOutlinePipeline.bootstrap();
@@ -85,10 +86,10 @@ public final class GooseToolsClient implements ClientModInitializer {
         com.goosethings.tools.client.update.AutoUpdateManager.register();
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(GooseTools.MOD_ID, "broadcast_hud"),
-                (graphics, delta) -> BroadcastHud.render(graphics));
+                graphics -> BroadcastHud.render(graphics));
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(GooseTools.MOD_ID, "ai_progress_hud"),
-                (graphics, delta) -> AiProgressHud.render(graphics));
+                graphics -> AiProgressHud.render(graphics));
         GooseTools.LOGGER.info(
                 "GooseTools client initialized (Web UI + Xaero + stand-in visual continuity)");
     }

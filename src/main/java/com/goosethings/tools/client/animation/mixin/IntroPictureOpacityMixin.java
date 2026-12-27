@@ -8,7 +8,7 @@ import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
@@ -32,7 +32,7 @@ public abstract class IntroPictureOpacityMixin {
         if (alpha>=1 && !deathFade) return;
         // The vanilla GUI texture is premultiplied: modulate RGB and alpha equally.
         if(alpha>0) gui.addBlitToCurrentLayer(new BlitRenderState(
-                deathFade ? ResultOutlinePipeline.DEATH_FADE : RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+                deathFade ? ResultOutlinePipeline.DEATH_FADE : net.minecraft.client.gui.GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
                 TextureSetup.singleTexture(textureView,RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST)),
                 state.pose(),state.x0(),state.y0(),state.x1(),state.y1(),0,1,1,0,
                 RoleIntroScene.premultipliedOpacity(alpha),state.scissorArea(),null));
