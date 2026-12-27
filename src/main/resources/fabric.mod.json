@@ -22,6 +22,7 @@
     ]
   },
   "mixins": [
+    "goosetools.admission.mixins.json",
     "goosetools.training.mixins.json",
     {
       "config": "goosetools.fairplay.client.mixins.json",

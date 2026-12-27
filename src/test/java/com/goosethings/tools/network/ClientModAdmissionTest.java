@@ -1,5 +1,6 @@
 package com.goosethings.tools.network;
 
+import net.minecraft.resources.Identifier;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -17,6 +18,7 @@ import java.util.zip.ZipOutputStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ClientModAdmissionTest {
@@ -54,6 +56,26 @@ class ClientModAdmissionTest {
         assertFalse(ClientModAdmission.validReport(List.of("invmove")));
         assertFalse(ClientModAdmission.validReport(List.of("goosetools", "goosetools")));
         assertFalse(ClientModAdmission.validReport(List.of("goosetools", "bad id")));
+    }
+
+    @Test
+    void checksKnownModChannelsIndependentlyOfTheReportedIds() {
+        assertEquals("jade", ClientModAdmission.unapprovedChannelMod(
+                Identifier.fromNamespaceAndPath("jade", "test"), Set.of("goosetools")::contains));
+        assertEquals("syncmatica", ClientModAdmission.unapprovedChannelMod(
+                Identifier.fromNamespaceAndPath("syncmatica", "test"), Set.of("goosetools")::contains));
+        assertEquals("litematica", ClientModAdmission.unapprovedChannelMod(
+                Identifier.fromNamespaceAndPath("servux", "litematics"), Set.of("goosetools")::contains));
+    }
+
+    @Test
+    void allowsChannelsOfApprovedModsAndIgnoresSharedOrUnknownNamespaces() {
+        assertNull(ClientModAdmission.unapprovedChannelMod(
+                Identifier.fromNamespaceAndPath("jei", "test"), Set.of("goosetools", "jei")::contains));
+        for (String namespace : List.of("fabric", "minecraft", "worldedit", "servux", "xaerominimap", "unknown")) {
+            assertNull(ClientModAdmission.unapprovedChannelMod(
+                    Identifier.fromNamespaceAndPath(namespace, "test"), Set.of("goosetools")::contains));
+        }
     }
 
     @Test
