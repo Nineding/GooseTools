@@ -1,5 +1,6 @@
 package com.goosethings.tools.client.dream;
 
+import com.mojang.authlib.GameProfile;
 import com.goosethings.tools.GooseTools;
 import com.goosethings.tools.dream.DreamAvatarServer;
 import com.goosethings.tools.dream.DreamSpatialContext;
@@ -11,8 +12,18 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.commands.data.EntityDataAccessor;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -30,6 +41,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -107,6 +119,11 @@ public final class DreamAvatarRegression implements ClientModInitializer {
                 if (!pending.isDone()) return;
                 pending.join();
                 pending = null;
+            }
+            if (stage == 9) {
+                finish(mc, "PASS Lucid dream damage: the meeting witness receives no dream damage or sound, health and fatal handling work, "
+                        + "and the witness still receives ordinary damage and sound");
+                return;
             }
             if (!resourcesPrepared) {
                 resourcesPrepared = true;
@@ -258,6 +275,11 @@ public final class DreamAvatarRegression implements ClientModInitializer {
                 require(mc.level.dimension() == (scenario == 0 ? net.minecraft.world.level.Level.OVERWORLD : net.minecraft.world.level.Level.END), "view dimension wrong");
                 require(mc.level.hasChunkAt(body.blockPosition()), "dream destination not loaded");
                 if (!mc.level.getBlockState(new BlockPos(512,100,0)).is(Blocks.STONE)) return;
+                if (Boolean.getBoolean("goosetools.dreamDamageOnly")) {
+                    pending = server(mc, this::checkDreamDamage);
+                    stage = 9;
+                    return;
+                }
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 var interpolationCheck = new DreamRemotePlayer(mc.level,mc.player.getGameProfile(),mc.player::getSkin);
                 interpolationCheck.setPos(0,101,0);
@@ -279,6 +301,7 @@ public final class DreamAvatarRegression implements ClientModInitializer {
                             "continuous fast flight was mistaken for a teleport and snapped");
                 }
                 pending = server(mc, p -> {
+                    if (scenario == 0) checkDreamDamage(p);
                     assertDreamToolbar(p);
                     p.inventoryMenu.sendAllDataToRemote();
                     var actor=DreamAvatarServer.actor(p);
@@ -511,10 +534,64 @@ public final class DreamAvatarRegression implements ClientModInitializer {
             } else if (stage == 4 && scenario == 0) { scenario++; stage = 0; ticks = 0; }
             else if (stage == 4) finish(mc, "PASS overworld Lucid and cross-dimension End Raven: separated body/camera, far-away chunks, visible skin/equipment, "
                     + "immediate Lucid movement with delayed input/state, wall/reverse/stop/jump/landing/slab, original Raven flight speed, dense sample interpolation and immediate skill displacement, local mouse look unaffected by stale samples, nine number-key slots, actual dream inventory rewards with stable button instances across 15 refreshes, native remote skill right-click at an interactive chest, remote-control rotation/pose protected from native meeting input, first-person hands, map coordinates, boat/camel steering, native right/left interaction packets with empty hand/task rod/axe and reach rejection, task tools survive full inventory refreshes, native input isolation, task coordinates/NBT/teleport/nested scopes, same/cross-dimension player and entity AABB selectors, airborne selector NBT and owner SelectedItem, unscoped GUI dimension/tick and arcade progress, swing isolation, actual wake and meeting redraw, force-end cleanup and real lobby inventory reward; "
-                    + "meeting UUID/entity ID/position/passenger unchanged throughout");
+                    + "private Lucid damage feedback, normal/fatal damage processing, meeting UUID/entity ID/position/passenger unchanged throughout");
         } catch (Throwable error) {
             GooseTools.LOGGER.error("Dream avatar regression failed", error);
             finish(mc, "FAIL " + error);
+        }
+    }
+
+    private void checkDreamDamage(ServerPlayer dreamer) {
+        ServerLevel meeting = dreamer.level();
+        var server = meeting.getServer();
+        var players = server.getPlayerList();
+        var profile = new GameProfile(UUID.randomUUID(), "DreamHurtWitness");
+        var observer = new ServerPlayer(server, meeting, profile, ClientInformation.createDefault());
+        var feedback = new ArrayList<Packet<?>>();
+        observer.connection = new ServerGamePacketListenerImpl(server, new Connection(PacketFlow.SERVERBOUND),
+                observer, CommonListenerCookie.createInitial(profile, false)) {
+            @Override public void send(Packet<?> packet) { send(packet, null); }
+            @Override public void send(Packet<?> packet, io.netty.channel.ChannelFutureListener listener) {
+                if ((packet instanceof ClientboundDamageEventPacket damage && damage.entityId() == dreamer.getId())
+                        || packet instanceof ClientboundSoundPacket) {
+                    feedback.add(packet);
+                }
+            }
+        };
+        observer.absSnapTo(dreamer.getX() + 1, dreamer.getY(), dreamer.getZ());
+        players.getPlayers().add(observer);
+        players.getPlayersByUUID().put(observer.getUUID(), observer);
+        meeting.addNewPlayer(observer);
+        try {
+            observer.connection.chunkSender.sendNextChunks(observer);
+            meeting.getChunkSource().move(observer);
+            Entity avatar = DreamAvatarServer.actor(dreamer);
+            ServerLevel dream = (ServerLevel) avatar.level();
+            var source = dream.damageSources().generic();
+            float health = dreamer.getHealth();
+            feedback.clear();
+            require(avatar.hurtServer(dream, source, 2) && dreamer.getHealth() == health - 2,
+                    "Lucid avatar damage did not reduce the owner's health");
+            require(feedback.isEmpty(), "Lucid damage event or sound reached the meeting observer");
+
+            dreamer.damageCooldownTime = 0;
+            require(avatar.hurtServer(dream, source, health + 2) && dreamer.entityTags().contains("dreamFatal"),
+                    "Lethal avatar damage did not reach the dream death handler");
+            require(feedback.isEmpty(), "Lethal dream damage reached the meeting observer before death resolution");
+            dreamer.removeTag("dreamFatal");
+            dreamer.setHealth(health);
+            dreamer.damageCooldownTime = 0;
+            assertSeated(dreamer);
+
+            meeting.broadcastDamageEvent(dreamer, meeting.damageSources().generic());
+            dreamer.playSound(SoundEvents.PLAYER_HURT, 1, 1);
+            require(feedback.stream().anyMatch(ClientboundDamageEventPacket.class::isInstance)
+                            && feedback.stream().anyMatch(ClientboundSoundPacket.class::isInstance),
+                    "The witness could not receive ordinary meeting damage and sound feedback");
+        } finally {
+            players.getPlayers().remove(observer);
+            players.getPlayersByUUID().remove(observer.getUUID());
+            meeting.removePlayerImmediately(observer, Entity.RemovalReason.DISCARDED);
         }
     }
 

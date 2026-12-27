@@ -13,6 +13,8 @@
     "DreamCommandQueueMixin",
     "DreamInteractionMixin",
     "DreamPlayerMixin",
+    "DreamDamageEventMixin",
+    "DreamDamageSoundMixin",
     "DreamMeetingPoseMixin",
     "DreamEntityDataMixin",
     "DreamLevelPlayersMixin",

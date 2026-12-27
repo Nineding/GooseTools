@@ -25,6 +25,7 @@ import java.util.ArrayDeque;
 /** Shared remote-avatar physics. The authenticated player's visible body stays in the world. */
 public final class DreamAvatarServer {
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
+    private static final ScopedValue<ServerPlayer> DREAM_DAMAGE_OWNER = ScopedValue.newInstance();
     private static final TicketType VIEW_TICKET = new TicketType(40L, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION);
     private static final TicketType BODY_TICKET = new TicketType(40L, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION);
     private static long nextSession;
@@ -103,6 +104,9 @@ public final class DreamAvatarServer {
         Session s=SESSIONS.get(owner.getUUID());return s==null?null:s.body;
     }
     public static boolean active(ServerPlayer owner) { return SESSIONS.containsKey(owner.getUUID()); }
+    public static boolean isForwardingDreamDamage(Entity entity) {
+        return DREAM_DAMAGE_OWNER.isBound() && DREAM_DAMAGE_OWNER.get() == entity;
+    }
     public static boolean syncRetainedBody(ServerPlayer owner, Vec3 position, float yaw, float pitch,
                                           float bodyYaw, float headYaw, Pose pose, boolean onGround) {
         Session s=SESSIONS.get(owner.getUUID());
@@ -377,7 +381,8 @@ public final class DreamAvatarServer {
         }
         @Override public boolean hurtServer(ServerLevel level,DamageSource source,float amount) {
             if(raven || projectionKind>=0)return false;
-            return DreamSpatialContext.run(false,()->owner.hurtServer(level,source,amount));
+            return ScopedValue.where(DREAM_DAMAGE_OWNER, owner).call(
+                    () -> DreamSpatialContext.run(false, () -> owner.hurtServer(level, source, amount)));
         }
         @Override public boolean isPushable() {return false;}
         @Override public boolean isAttackable() {return false;}
