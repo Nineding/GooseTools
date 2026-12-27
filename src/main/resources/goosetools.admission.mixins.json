@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.goosethings.tools.network.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ServerboundModChannelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
