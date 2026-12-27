@@ -3,7 +3,10 @@
   "package": "com.goosethings.tools.client.training",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "TrainingNpcSkinMixin"
+    "TrainingNpcSkinMixin",
+    "TrainingSuggestionsMixin",
+    "TrainingTeamMenuMixin",
+    "TrainingPlayerMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1

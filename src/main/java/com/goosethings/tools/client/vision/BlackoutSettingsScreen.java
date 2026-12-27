@@ -50,7 +50,9 @@ public final class BlackoutSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xE610151B);
         graphics.text(font, title, width / 2 - font.width(title) / 2,
                 height / 2 - 108, 0xFFF0F8FF, false);
@@ -64,7 +66,7 @@ public final class BlackoutSettingsScreen extends Screen {
                 : Component.translatableWithFallback("screen.goosetools.blackout.shader_inactive", "Shader: inactive");
         graphics.text(font, status, width / 2 - font.width(status) / 2,
                 height / 2 + 92, IrisCompat.isShaderPackActive() ? 0xFF7FE69A : 0xFFFFC477, false);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

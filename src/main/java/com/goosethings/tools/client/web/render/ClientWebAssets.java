@@ -4,7 +4,7 @@ import com.goosethings.tools.GooseTools;
 import com.goosethings.tools.client.web.dom.WebDocument;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.goosethings.tools.client.RuntimeImages;
 import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
@@ -42,8 +42,7 @@ public final class ClientWebAssets {
             Identifier identifier = Identifier.fromNamespaceAndPath(
                     GooseTools.MOD_ID,
                     "web/" + Integer.toUnsignedString(cacheKey.hashCode(), 16));
-            DynamicTexture texture = new DynamicTexture(() -> "GooseTools WebUI " + path, image);
-            Minecraft.getInstance().getTextureManager().register(identifier, texture);
+            RuntimeImages.register(identifier, image);
             TextureRef created = new TextureRef(identifier, true);
             textures.put(cacheKey, created);
             return created;

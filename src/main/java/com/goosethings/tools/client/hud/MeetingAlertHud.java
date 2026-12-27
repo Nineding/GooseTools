@@ -185,7 +185,7 @@ public final class MeetingAlertHud {
             float callerLookY = report
                     ? modelTop + (modelBottom - modelTop) * 0.68F
                     : (modelTop + modelBottom) * 0.5F;
-            InventoryScreen.extractEntityInInventoryFollowsMouse(
+            net.minecraft.client.gui.screens.social.EntityPortraitWidget.extractEntityInInventoryFollowsMouse(
                     graphics,
                     callerCenter - callerHalfWidth,
                     modelTop,
@@ -193,8 +193,6 @@ public final class MeetingAlertHud {
                     modelBottom,
                     callerScale,
                     0.0F,
-                    callerLookX,
-                    callerLookY,
                     callerModel);
         }
 

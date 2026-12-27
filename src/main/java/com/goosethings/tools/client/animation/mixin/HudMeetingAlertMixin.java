@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 public abstract class HudMeetingAlertMixin {
     @Inject(method = "extractRenderState", at = @At("RETURN"))
-    private void goosetools$meetingPrivacyCover(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo ci) {
+    private void goosetools$meetingPrivacyCover(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (MeetingAlertHud.blocksMovement()) {
             graphics.nextStratum();
             MeetingAlertHud.render(graphics);

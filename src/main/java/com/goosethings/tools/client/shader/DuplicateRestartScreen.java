@@ -26,7 +26,9 @@ final class DuplicateRestartScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xF010151B);
         graphics.text(font, title, width / 2 - font.width(title) / 2,
                 height / 2 - 44, 0xFFFFC76D, false);
@@ -40,7 +42,7 @@ final class DuplicateRestartScreen extends Screen {
                     lineY, 0xFFD8E6ED, false);
             lineY += font.lineHeight + 2;
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

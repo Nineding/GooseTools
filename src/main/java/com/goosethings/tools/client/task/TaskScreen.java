@@ -104,7 +104,9 @@ public final class TaskScreen extends Screen implements com.goosethings.tools.cl
         }
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         if (fishing == null) graphics.fill(0, 0, width, height, 0xAE101416);
         Transform transform = transform();
         graphics.pose().pushMatrix();
@@ -693,7 +695,7 @@ public final class TaskScreen extends Screen implements com.goosethings.tools.cl
     private static long now() { return System.nanoTime() / 1_000_000; }
     private void clickSound() {
         if (minecraft != null) minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
     }
     private Component text(String key, String fallback, Object... args) {
         return Component.translatableWithFallback("task.goosetools.ui." + key, fallback, args);

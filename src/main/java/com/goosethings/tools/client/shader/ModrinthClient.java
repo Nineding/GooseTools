@@ -35,7 +35,7 @@ public final class ModrinthClient {
     public static final String IRIS = "YL57xq9U";
     public static final String EUPHORIA = "4H6sumDB";
     public static final String COMPLEMENTARY = "HVnmMxH1";
-    private static final String GAME_VERSION = "26.3";
+    private static final String GAME_VERSION = "26.4.1";
     private static final long MAX_FILE_BYTES = 64L * 1024L * 1024L;
     private static final long MAX_TOTAL_BYTES = 256L * 1024L * 1024L;
     private static final int MAX_DOWNLOAD_REDIRECTS = 3;

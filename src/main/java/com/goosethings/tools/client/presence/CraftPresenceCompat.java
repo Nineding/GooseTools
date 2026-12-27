@@ -92,7 +92,8 @@ final class CraftPresenceCompat {
         }
         int current = minecraft.getConnection() == null
                 ? -1
-                : minecraft.getConnection().getOnlinePlayers().size();
+                : (int)minecraft.getConnection().getOnlinePlayers().stream()
+                    .filter(info->!com.goosethings.tools.client.skin.TrainingNpcSkins.practice(info.getProfile())).count();
         int maximum = server.players == null ? -1 : server.players.max();
         if (current < 0 || maximum < 0) {
             return Component.translatableWithFallback(

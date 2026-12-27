@@ -3,8 +3,12 @@ package com.goosethings.tools.client.camera;
 import com.goosethings.tools.GooseTools;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.RenderPipelines;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.BindGroupLayouts;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.resources.Identifier;
 
@@ -30,7 +34,14 @@ final class CameraRenderPipelines {
     }
 
     private static RenderPipeline pipeline(String path, boolean cutout, boolean translucent) {
-        var builder = RenderPipeline.builder(RenderPipelines.BLOCK_SNIPPET)
+        var builder = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+                .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+                .withDepthStencilState(DepthStencilState.DEFAULT)
+                .withVertexBinding(0, DefaultVertexFormat.BLOCK)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
                 .withLocation(Identifier.fromNamespaceAndPath(GooseTools.MOD_ID,"pipeline/"+path))
                 .withVertexShader(SHADER)
                 .withFragmentShader(SHADER)
@@ -39,6 +50,6 @@ final class CameraRenderPipelines {
                         ? new ColorTargetState(BlendFunction.TRANSLUCENT)
                         : ColorTargetState.DEFAULT);
         if (cutout) builder.withShaderDefine("ALPHA_CUTOUT",0.1F);
-        return RenderPipelines.register(builder.build());
+        return builder.build();
     }
 }

@@ -34,6 +34,12 @@ class ClientModAdmissionTest {
     }
 
     @Test
+    void bundledMenuDependenciesAreAllowed() throws IOException {
+        var exceptions = ClientModExceptions.load(mods.resolve("client-mod-exceptions.txt"));
+        assertTrue(exceptions.allowed().containsAll(Set.of("fancymenu", "konkrete", "melody")));
+    }
+
+    @org.junit.jupiter.api.Test
     void exceptionChangesTakeEffectImmediatelyAndSurviveNewDefaults() throws IOException {
         var file = mods.resolve("client-mod-exceptions.txt");
         var defaults = Set.of("iris", "sodium");

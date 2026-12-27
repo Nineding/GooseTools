@@ -15,7 +15,7 @@ import net.minecraft.world.entity.Display;
 import com.goosethings.tools.network.GooseToolsPayloads;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Camera;
 import net.minecraft.data.AtlasIds;
@@ -90,7 +90,7 @@ public final class NameTagRenderer {
                 cameraRotation, entity, sourceId, entry, 1.0F);
     }
 
-    private static void renderWorld(LevelRenderContext context) {
+    private static void renderWorld(LevelSubmitContext context) {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null || client.player == null || client.gui.hud.isHidden()) {
             return;
@@ -141,7 +141,7 @@ public final class NameTagRenderer {
         }
     }
 
-    private static void renderObserverRole(LevelRenderContext context, Minecraft client, Camera camera,
+    private static void renderObserverRole(LevelSubmitContext context, Minecraft client, Camera camera,
             Vec3 cameraPosition, float partialTick, Entity entity) {
         Component role = com.goosethings.tools.client.dream.DreamStandInClient.observerRole(entity);
         if (role == null || entity.isRemoved() || entity == camera.entity()) return;
@@ -161,7 +161,7 @@ public final class NameTagRenderer {
         poses.popPose();
     }
 
-    private static void renderCorpseMarker(LevelRenderContext context, Minecraft client, Camera camera,
+    private static void renderCorpseMarker(LevelSubmitContext context, Minecraft client, Camera camera,
             Vec3 cameraPosition, float partialTick, Entity entity, GooseToolsPayloads.NameTagEntry entry) {
         if (!(entity instanceof Display.TextDisplay label) || entity.isRemoved()
                 || entity.isInvisibleTo(client.player)) return;

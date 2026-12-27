@@ -1,7 +1,7 @@
 package com.goosethings.tools.network;
 
 import com.goosethings.tools.GooseTools;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.networking.v1.ClientboundConfigurationChannelEvents;
 import net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents;
@@ -79,12 +79,12 @@ public final class ClientModAdmission {
 
     public static LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("modallowlist")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ADMINS))
                 .then(Commands.literal("list").executes(context -> list(context.getSource())))
-                .then(Commands.literal("add").then(Commands.argument("id", StringArgumentType.word())
-                        .executes(context -> edit(context.getSource(), StringArgumentType.getString(context, "id"), true))))
-                .then(Commands.literal("remove").then(Commands.argument("id", StringArgumentType.word())
-                        .executes(context -> edit(context.getSource(), StringArgumentType.getString(context, "id"), false))));
+                .then(Commands.literal("add").then(Commands.argument("id", StringArgument.word())
+                        .executes(context -> edit(context.getSource(), StringArgument.getString(context, "id"), true))))
+                .then(Commands.literal("remove").then(Commands.argument("id", StringArgument.word())
+                        .executes(context -> edit(context.getSource(), StringArgument.getString(context, "id"), false))));
     }
 
     private static int list(CommandSourceStack source) {

@@ -2,11 +2,11 @@ package com.goosethings.tools.client.vision;
 
 import com.goosethings.tools.GooseTools;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.CustomFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -31,7 +31,7 @@ final class ShaderVisionMask {
      */
     private static final RenderType MASK_RENDER_TYPE = RenderType.create(
             "goosetools_vision_mask",
-            RenderSetup.builder(RenderPipelines.TEXT)
+            RenderSetup.nonOitBuilder(RenderPipelines.text(new RenderPipelines.TextParameters(net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant.WORLD, null)))
                     .withTexture("Sampler0", OPAQUE_MASK_TEXTURE)
                     .useLightmap()
                     .createRenderSetup());
@@ -47,7 +47,7 @@ final class ShaderVisionMask {
         LevelRenderEvents.COLLECT_SUBMITS.register(ShaderVisionMask::render);
     }
 
-    private static void render(LevelRenderContext context) {
+    private static void render(LevelSubmitContext context) {
         Minecraft client = Minecraft.getInstance();
         Camera camera = client.gameRenderer.mainCamera();
         if (!camera.isInitialized() || client.level == null || client.player == null) {

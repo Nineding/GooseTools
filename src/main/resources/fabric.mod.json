@@ -76,11 +76,11 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4.1",
     "java": ">=25",
-    "fabric-api": ">=0.161.0+26.3",
-    "xaerominimap": ">=26.5.3",
-    "xaeroworldmap": ">=1.46.4"
+    "fabric-api": ">=0.170.1+26.4.1",
+    "xaerominimap": ">=26.6.4",
+    "xaeroworldmap": ">=1.47.5"
   }
 }

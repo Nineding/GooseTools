@@ -12,7 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.goosethings.tools.client.RuntimeImages;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -55,7 +55,9 @@ public final class MatchResultScreen extends Screen implements ProtectedInputScr
         models.clear();
         if (textureReady) { minecraft.getTextureManager().release(BACKGROUND); textureReady = false; }
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float partial) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int x = g.mouseX(), y = g.mouseY();
+        float partial = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         ensureBackground();
         g.blit(BACKGROUND, 0, 0, width, height, 0, 1, 0, 1);
         MeetingAlertTrueSkinCache.capture(minecraft);
@@ -209,7 +211,7 @@ public final class MatchResultScreen extends Screen implements ProtectedInputScr
             int r=(int)((tint>>16&255)*light), green=(int)((tint>>8&255)*light), b=(int)((tint&255)*light);
             image.setPixel(x,y,0xFF000000|r<<16|green<<8|b);
         }
-        minecraft.getTextureManager().register(BACKGROUND,new DynamicTexture(() -> "GooseTools match results",image));
+        RuntimeImages.register(BACKGROUND, image);
         textureReady=true;
     }
 }

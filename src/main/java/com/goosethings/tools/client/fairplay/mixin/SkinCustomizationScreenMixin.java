@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(SkinCustomizationScreen.class)
 public abstract class SkinCustomizationScreenMixin {
     @ModifyExpressionValue(method = "addOptions", at = @At(value = "INVOKE", target =
-            "Lnet/minecraft/client/gui/components/CycleButton$Builder;create(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/CycleButton$OnValueChange;)Lnet/minecraft/client/gui/components/CycleButton;"))
+            "Lnet/minecraft/client/gui/components/CycleButton$Builder;create(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/AbstractCycleButton$OnValueChange;)Lnet/minecraft/client/gui/components/CycleButton;"))
     private CycleButton<Boolean> goosetools$disableSkinPartButton(CycleButton<Boolean> button) {
         button.active = false;
         return button;

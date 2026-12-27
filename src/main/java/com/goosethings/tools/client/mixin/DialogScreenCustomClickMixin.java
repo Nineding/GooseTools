@@ -35,7 +35,7 @@ public abstract class DialogScreenCustomClickMixin {
         Screen screen = (Screen) (Object) this;
         if (screen.getTitle().getContents() instanceof TranslatableContents translated
                 && FUNCTION_PANEL_TITLE.equals(translated.getKey())) {
-            warningButton.visible = false;
+            warningButton.setVisible(false);
             warningButton.active = false;
         }
     }

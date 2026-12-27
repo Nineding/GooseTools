@@ -137,7 +137,7 @@ public final class DreamAvatarClient {
     public static void turn(double horizontal, double vertical) {
         if (followsTarget()) return;
         yaw = Mth.wrapDegrees(yaw + (float) horizontal * 0.15F);
-        pitch = Mth.clamp(pitch + (float) vertical * 0.15F, -90F, 90F);
+        pitch = Math.clamp(pitch + (float) vertical * 0.15F, -90F, 90F);
         Entity camera = Minecraft.getInstance().getCameraEntity();
         if (camera instanceof DreamRemotePlayer) {
             camera.setYRot(yaw);

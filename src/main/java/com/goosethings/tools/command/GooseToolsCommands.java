@@ -10,9 +10,9 @@ import com.goosethings.tools.movement.AdventureNoClipService;
 import com.goosethings.tools.web.ServerWebRepository;
 import com.goosethings.tools.web.WebBundle;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -36,10 +36,10 @@ public final class GooseToolsCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> verifyMarkerEntity(String command, boolean corpseOnly) {
         return Commands.literal(command)
                 .then(Commands.argument("target", EntityArgument.entity())
-                        .then(Commands.argument("role", StringArgumentType.word())
+                        .then(Commands.argument("role", StringArgument.word())
                                 .executes(context -> VerifiedPlayerMarkers.remember(context.getSource().getPlayerOrException(),
                                         DisguiseIdentityPolicy.playerSeat(EntityArgument.getEntity(context, "target").entityTags()),
-                                        StringArgumentType.getString(context, "role"), corpseOnly))));
+                                        StringArgument.getString(context, "role"), corpseOnly))));
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -47,11 +47,10 @@ public final class GooseToolsCommands {
         dispatcher.register(com.goosethings.tools.gomoku.GomokuServer.boardCommand());
         dispatcher.register(com.goosethings.tools.result.SummaryServer.celebrationCommand());
         dispatcher.register(Commands.literal("goosetools-client-settings")
-                .requires(source -> source.getEntity() instanceof ServerPlayer)
+
                 .executes(context -> openClientSettings(context.getSource())));
         dispatcher.register(Commands.literal("goosetools")
-                .requires(source -> source.getEntity() == null
-                        || source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(com.goosethings.tools.camera.CameraCommands.cameras())
                 .then(ClientModAdmission.command())
                 .then(com.goosethings.tools.task.TaskServer.command())
@@ -70,12 +69,12 @@ public final class GooseToolsCommands {
                 .then(AdventureNoClipService.command())
                 .then(Commands.literal("aim")
                         .then(Commands.literal("resolve")
-                                .then(Commands.argument("range", DoubleArgumentType.doubleArg(
+                                .then(Commands.argument("range", DoubleArgument.doubleArg(
                                                 0.1D,
                                                 AimClaimService.MAX_SKILL_RANGE))
                                         .executes(context -> AimClaimService.resolve(
                                                 context.getSource(),
-                                                DoubleArgumentType.getDouble(context, "range"))))))
+                                                DoubleArgument.getDouble(context, "range"))))))
                 .then(Commands.literal("nametags")
                         .then(nametagIcons())
                         .then(Commands.literal("reload")
@@ -98,13 +97,13 @@ public final class GooseToolsCommands {
                                                 EntityArgument.getPlayers(context, "viewers"))))))
                 .then(Commands.literal("markers")
                         .then(Commands.literal("verify")
-                                .then(Commands.argument("seat", StringArgumentType.word())
-                                        .then(Commands.argument("role", StringArgumentType.word())
+                                .then(Commands.argument("seat", StringArgument.word())
+                                        .then(Commands.argument("role", StringArgument.word())
                                                 .executes(context -> {
-                                                    String seat = StringArgumentType.getString(context, "seat");
+                                                    String seat = StringArgument.getString(context, "seat");
                                                     int number = DisguiseIdentityPolicy.playerSeat(java.util.Set.of(seat));
                                                     return VerifiedPlayerMarkers.remember(context.getSource().getPlayerOrException(),
-                                                            number, StringArgumentType.getString(context, "role"), false);
+                                                            number, StringArgument.getString(context, "role"), false);
                                                 }))))
                         .then(verifyMarkerEntity("verifyentity", false))
                         .then(verifyMarkerEntity("verifycorpse", true))
@@ -121,16 +120,16 @@ public final class GooseToolsCommands {
                                                 context.getSource(),
                                                 EntityArgument.getPlayers(context, "players"),
                                                 ServerWebRepository.current().defaultPage()))
-                                        .then(Commands.argument("page", StringArgumentType.word())
-                                                .suggests((context, builder) -> {
+                                        .then(Commands.argument("page", StringArgument.word())
+                                                .suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, context, builder) -> {
                                                     ServerWebRepository.current().pageIds()
                                                             .forEach(builder::suggest);
                                                     return builder.buildFuture();
-                                                })
+                                                }))
                                                 .executes(context -> open(
                                                         context.getSource(),
                                                         EntityArgument.getPlayers(context, "players"),
-                                                        StringArgumentType.getString(context, "page"))))))
+                                                        StringArgument.getString(context, "page"))))))
                         .then(Commands.literal("close")
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(context -> close(
@@ -140,31 +139,31 @@ public final class GooseToolsCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> nametagIcons() {
         var order = Commands.argument(
-                        "order", IntegerArgumentType.integer(-10_000, 10_000))
+                        "order", IntegerArgument.integer(-10_000, 10_000))
                 .executes(context -> setNametagIcon(
                         context.getSource(),
                         EntityArgument.getPlayers(context, "targets"),
-                        StringArgumentType.getString(context, "slot"),
+                        StringArgument.getString(context, "slot"),
                         IdentifierArgument.getId(context, "texture").toString(),
-                        (float) DoubleArgumentType.getDouble(context, "width"),
-                        (float) DoubleArgumentType.getDouble(context, "height"),
-                        StringArgumentType.getString(context, "rgb"),
-                        IntegerArgumentType.getInteger(context, "order")));
-        var rgb = Commands.argument("rgb", StringArgumentType.word()).then(order);
+                        (float) DoubleArgument.getDouble(context, "width"),
+                        (float) DoubleArgument.getDouble(context, "height"),
+                        StringArgument.getString(context, "rgb"),
+                        IntegerArgument.getInteger(context, "order")));
+        var rgb = Commands.argument("rgb", StringArgument.word()).then(order);
         var height = Commands.argument(
-                "height", DoubleArgumentType.doubleArg(1.0D, 64.0D)).then(rgb);
+                "height", DoubleArgument.doubleArg(1.0D, 64.0D)).then(rgb);
         var width = Commands.argument(
-                "width", DoubleArgumentType.doubleArg(1.0D, 64.0D)).then(height);
+                "width", DoubleArgument.doubleArg(1.0D, 64.0D)).then(height);
         var texture = Commands.argument("texture", IdentifierArgument.id()).then(width);
-        var slot = Commands.argument("slot", StringArgumentType.word()).then(texture);
+        var slot = Commands.argument("slot", StringArgument.word()).then(texture);
         var targets = Commands.argument("targets", EntityArgument.players()).then(slot);
         var set = Commands.literal("set").then(targets);
 
-        var removeSlot = Commands.argument("slot", StringArgumentType.word())
+        var removeSlot = Commands.argument("slot", StringArgument.word())
                 .executes(context -> removeNametagIcon(
                         context.getSource(),
                         EntityArgument.getPlayers(context, "targets"),
-                        StringArgumentType.getString(context, "slot")));
+                        StringArgument.getString(context, "slot")));
         var removeTargets = Commands.argument(
                 "targets", EntityArgument.players()).then(removeSlot);
         var remove = Commands.literal("remove").then(removeTargets);

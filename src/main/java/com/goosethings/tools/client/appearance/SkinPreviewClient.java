@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.PlayerModelType;
 import javax.imageio.ImageIO;
@@ -23,6 +23,15 @@ public final class SkinPreviewClient {
     private static boolean requested,pending;
     private static long nextCheck,generation;
     private static String lastHash="";
+    // 26.4 releases the native pixels immediately after upload. Keep a bounded CPU copy.
+    private record Pixels(int width, int height, int[] data) {}
+    private static final java.util.Map<Identifier, Pixels> skins = new java.util.LinkedHashMap<>(16, .75f, true);
+    public static synchronized void remember(Identifier id, NativeImage image) {
+        if (image.getWidth() > 1024 || image.getHeight() > 1024) return;
+        skins.put(id, new Pixels(image.getWidth(), image.getHeight(), image.getPixels()));
+        while (skins.size() > 16) skins.remove(skins.keySet().iterator().next());
+    }
+    private static synchronized Pixels pixels(Identifier id) { return skins.get(id); }
     private SkinPreviewClient() {}
     public static void register() {
         ClientPlayNetworking.registerGlobalReceiver(SkinPreviewPayloads.Request.TYPE,(packet,context)->context.client().execute(()->{
@@ -38,8 +47,12 @@ public final class SkinPreviewClient {
             var skin=info.getSkin();
             NativeImage image=null;boolean close=false;
             try {
-                var texture=client.getTextureManager().getTexture(skin.body().texturePath());
-                if(texture instanceof DynamicTexture dynamic)image=dynamic.getPixels();
+                var cached=pixels(skin.body().texturePath());
+                if(cached!=null){
+                    image=new NativeImage(cached.width(),cached.height(),false);close=true;
+                    for(int y=0;y<cached.height();y++)for(int x=0;x<cached.width();x++)
+                        image.setPixel(x,y,cached.data()[y*cached.width()+x]);
+                }
                 else {
                     var resource=client.getResourceManager().getResource(skin.body().texturePath());
                     if(resource.isPresent())try(var input=resource.get().open()){image=NativeImage.read(input);close=true;}

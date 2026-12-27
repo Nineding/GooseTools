@@ -6,7 +6,7 @@ GooseTools 是 Whoiskiller 鹅鸭杀玩法使用的 Fabric 客户端/服务端�
 
 GooseTools is the required Fabric client/server foundation for the Whoiskiller Goose Goose Duck experience. It provides protocol and release compatibility checks, secure UI, HUD and nametag features, camera and vision effects, and Xaero map integration.
 
-当前正式版 1.18.0 汇总 1.17 Alpha 更新，配套 GooseThings 1.18.0 及对应 Whoiskiller 数据包、资源包。发布记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前预发布版 1.18.0+Alpha0.3 适配 26.4.1，配套 GooseThings 1.18.0+Alpha0.2 及对应 Whoiskiller 数据包、资源包。发布记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 正常审核合入 main 并通过构建后，现有工作流自动创建 `v<mod_version>` 标签和 Release，发布前校验运行 JAR 的 SHA-256；仅上传运行 JAR，说明取本版本 Changelog，Alpha 保持预发布且不设为 Latest，已有附件不覆盖。也继续支持推送版本标签发布。
 
@@ -15,29 +15,29 @@ GooseTools is the required Fabric client/server foundation for the Whoiskiller G
 
 ## 安装要求 / Requirements
 
-- Minecraft 26.3
+- Minecraft 26.4.1
 - Java 25 or newer
-- Fabric Loader 0.19.5 or newer
-- Fabric API 0.161.0+26.3 or newer for Minecraft 26.3
-- Xaero's Minimap 26.5.3 or newer for Minecraft 26.3 / Fabric
-- Xaero's World Map 1.46.4 or newer for Minecraft 26.3 / Fabric
-- GooseTools 1.18.0 on the server and every client
+- Fabric Loader 0.20.1 or newer
+- Fabric API 0.170.1+26.4.1 or newer for Minecraft 26.4.1
+- Xaero's Minimap 26.6.4 or newer for Minecraft 26.4.1 / Fabric
+- Xaero's World Map 1.47.5 or newer for Minecraft 26.4.1 / Fabric
+- GooseTools 1.18.0+Alpha0.3 on the server and every client
 
-服务端、本地联机房主和所有客户端均须使用 GooseTools 1.18.0，网络协议为 52。
+服务端、本地联机房主和所有客户端均须使用 GooseTools 1.18.0+Alpha0.3，网络协议为 52。
 
-Dedicated servers, LAN hosts and clients use GooseTools 1.18.0 with network protocol 52.
+Dedicated servers, LAN hosts and clients use GooseTools 1.18.0+Alpha0.3 with network protocol 52.
 
-前置版本声明只设最低版本、不设上限；需要使用 Minecraft 26.3 / Fabric 对应且彼此兼容的前置文件。未来依赖若发生 API 破坏仍可能需要适配，自动更新继续遵循玩家原有设置。
+前置版本声明只设最低版本、不设上限；需要使用 Minecraft 26.4.1 / Fabric 对应且彼此兼容的前置文件。未来依赖若发生 API 破坏仍可能需要适配，自动更新继续遵循玩家原有设置。
 
-Dependency requirements have minimum versions with no upper bounds. Use compatible dependencies for Minecraft 26.3 / Fabric; future breaking APIs may require an integration update. Automatic updates retain each player's preferences.
+Dependency requirements have minimum versions with no upper bounds. Use compatible dependencies for Minecraft 26.4.1 / Fabric; future breaking APIs may require an integration update. Automatic updates retain each player's preferences.
 
 ## 安装 / Installation
 
-1. 安装 Minecraft 26.3、Fabric Loader 和上方列出的依赖。
-2. 从 [Releases](https://github.com/Nineding/GooseTools/releases) 下载 `goosetools-1.18.0.jar`，配套对应的数据包、资源包和 GooseThings。
+1. 安装 Minecraft 26.4.1、Fabric Loader 和上方列出的依赖。
+2. 从 [Releases](https://github.com/Nineding/GooseTools/releases) 下载 `goosetools-1.18.0+Alpha0.3.jar`，配套对应的数据包、资源包和 GooseThings。
 3. 将 GooseTools 及依赖 JAR 放入服务端和每位玩家客户端的 `mods` 目录。
 
-Install Minecraft 26.3 with Fabric Loader and the dependencies listed above, then place the GooseTools JAR in the `mods` directory on both the server and every client.
+Install Minecraft 26.4.1 with Fabric Loader and the dependencies listed above, then place the GooseTools JAR in the `mods` directory on both the server and every client.
 
 ## 客户端模组白名单
 

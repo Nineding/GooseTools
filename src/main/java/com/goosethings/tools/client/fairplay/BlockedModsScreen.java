@@ -19,7 +19,9 @@ public final class BlockedModsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xFF10161D);
         int textWidth = Math.min(520, width - 32);
         int left = (width - textWidth) / 2;
@@ -44,7 +46,7 @@ public final class BlockedModsScreen extends Screen {
                 y += font.lineHeight + 3;
             }
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override public boolean shouldCloseOnEsc() { return false; }

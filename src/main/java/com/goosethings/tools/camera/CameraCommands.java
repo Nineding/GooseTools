@@ -1,8 +1,8 @@
 package com.goosethings.tools.camera;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -51,11 +51,11 @@ public final class CameraCommands {
         return Component.translatableWithFallback("command.goosetools.camera." + key, message);
     }
     private static String arg(CommandContext<CommandSourceStack> c, String name) {
-        return StringArgumentType.getString(c, name);
+        return StringArgument.getString(c, name);
     }
     public static LiteralArgumentBuilder<CommandSourceStack> cameras() {
         return Commands.literal("camera")
-                .then(Commands.literal("create").then(Commands.argument("id", StringArgumentType.word())
+                .then(Commands.literal("create").then(Commands.argument("id", StringArgument.word())
                         .executes(c -> execute(c, ctx -> capture(ctx, false)))))
                 .then(Commands.literal("update").then(cameraArgument("id")
                         .executes(c -> execute(c, ctx -> capture(ctx, true)))))
@@ -70,31 +70,31 @@ public final class CameraCommands {
                 .then(Commands.literal("list").executes(c -> list(c, true)));
     }
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> cameraArgument(String name) {
-        return Commands.argument(name, StringArgumentType.word()).suggests((c,b) -> {
+        return Commands.argument(name, StringArgument.word()).suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, c,b) -> {
             CameraService.get().catalog().cameras().forEach(a -> b.suggest(a.id())); return b.buildFuture();
-        });
+        }));
     }
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> screenArgument() {
-        return Commands.argument("screen", StringArgumentType.word()).suggests((c,b) -> {
+        return Commands.argument("screen", StringArgument.word()).suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, c,b) -> {
             CameraService.get().catalog().screens().forEach(s -> b.suggest(s.id())); return b.buildFuture();
-        });
+        }));
     }
     public static LiteralArgumentBuilder<CommandSourceStack> screens() {
         return Commands.literal("screen")
-                .then(Commands.literal("create").then(Commands.argument("screen", StringArgumentType.word())
+                .then(Commands.literal("create").then(Commands.argument("screen", StringArgument.word())
                         .then(cameraArgument("camera")
                                 .then(Commands.argument("from", Vec3Argument.vec3(false))
                                         .then(Commands.argument("to", Vec3Argument.vec3(false))
-                                                .then(Commands.argument("facing", StringArgumentType.word())
-                                                        .suggests((c,b) -> { for (String face : java.util.List.of("north","south","east","west")) b.suggest(face); return b.buildFuture(); })
+                                                .then(Commands.argument("facing", StringArgument.word())
+                                                        .suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, c,b) -> { for (String face : java.util.List.of("north","south","east","west")) b.suggest(face); return b.buildFuture(); }))
                                                         .executes(c -> execute(c, CameraCommands::placeCorners))))))))
-                .then(Commands.literal("look").then(Commands.argument("screen", StringArgumentType.word())
-                        .then(cameraArgument("camera").then(Commands.argument("width", FloatArgumentType.floatArg(.1f,128))
-                                .then(Commands.argument("height", FloatArgumentType.floatArg(.1f,128))
+                .then(Commands.literal("look").then(Commands.argument("screen", StringArgument.word())
+                        .then(cameraArgument("camera").then(Commands.argument("width", FloatArgument.floatArg(.1f,128))
+                                .then(Commands.argument("height", FloatArgument.floatArg(.1f,128))
                                         .executes(c -> execute(c, CameraCommands::place)))))))
                 .then(Commands.literal("resize").then(screenArgument()
-                        .then(Commands.argument("width", FloatArgumentType.floatArg(.1f,128))
-                                .then(Commands.argument("height", FloatArgumentType.floatArg(.1f,128))
+                        .then(Commands.argument("width", FloatArgument.floatArg(.1f,128))
+                                .then(Commands.argument("height", FloatArgument.floatArg(.1f,128))
                                         .executes(c -> execute(c, ctx -> change(ctx, true)))))))
                 .then(Commands.literal("bind").then(screenArgument().then(cameraArgument("camera")
                         .executes(c -> execute(c, ctx -> change(ctx, false))))))
@@ -129,12 +129,12 @@ public final class CameraCommands {
         var screens = new ArrayList<>(catalog.screens());
         screens.add(new ScreenDefinition(id, camera, player.level().dimension().identifier().toString(),
                 p.x, p.y, p.z, hit.getDirection().getSerializedName(),
-                FloatArgumentType.getFloat(c,"width"), FloatArgumentType.getFloat(c,"height")));
+                FloatArgument.getFloat(c,"width"), FloatArgument.getFloat(c,"height")));
         service.replace(new CameraCatalog(1, catalog.cameras(), screens));
     }
     private static void change(CommandContext<CommandSourceStack> c, boolean resize) throws Exception {
         var service = CameraService.get(); var catalog = service.catalog(); var old = catalog.screen(arg(c,"screen"));
-        var next = resize ? old.resize(FloatArgumentType.getFloat(c,"width"), FloatArgumentType.getFloat(c,"height"))
+        var next = resize ? old.resize(FloatArgument.getFloat(c,"width"), FloatArgument.getFloat(c,"height"))
                 : old.bind(catalog.camera(arg(c,"camera")).id());
         service.replace(new CameraCatalog(1, catalog.cameras(), catalog.screens().stream().map(s -> s.id().equals(old.id()) ? next : s).toList()));
     }

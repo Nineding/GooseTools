@@ -54,11 +54,13 @@ public final class ProfessionScreen extends Screen implements ProtectedInputScre
             dragSlot=dragValue=heldDial=graphDial=-1;selectedDial=0;
         }
         if(lastEvent>=0&&incoming.event()!=lastEvent){localError=false;
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(incoming.stage()>state.stage()?SoundEvents.NOTE_BLOCK_PLING:SoundEvents.UI_BUTTON_CLICK,1));}
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(incoming.stage()>state.stage()?SoundEvents.NOTE_BLOCK_PLING:SoundEvents.UI_BUTTON_CLICK,1,0.25F));}
         state=incoming;lastEvent=state.event();
     }
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float dt){
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float dt = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         Transform t=transform();double x=t.localX(mx),y=t.localY(my);choices.clear();dials.clear();drops.clear();cards.clear();
         g.fill(0,0,width,height,0xDB0B161C);g.pose().pushMatrix();g.pose().translate((float)t.x,(float)t.y);g.pose().scale((float)t.scale,(float)t.scale);
         panel(g,0,0,700,500,0xFF253942);panel(g,8,8,684,40,0xFF12262F);
@@ -75,7 +77,7 @@ public final class ProfessionScreen extends Screen implements ProtectedInputScre
         }else{
             switch(type){case TELECOM->telecom(g,x,y);case NUCLEAR->nuclear(g,x,y);case FOODSAFETY->food(g,x,y);case CIVIL->civil(g,x,y);default->{}}
             int count=numberCount(state.stage());
-            if(count>0){for(int i=0;i<count;i++){g.text(font,domain("field"+state.stage()+"_"+i,fieldLabels()[state.stage()][i]),27+i*190,380,MUTED,false);fields[i].extractRenderState(g,(int)x,(int)y,dt);}}
+            if(count>0){for(int i=0;i<count;i++){g.text(font,domain("field"+state.stage()+"_"+i,fieldLabels()[state.stage()][i]),27+i*190,380,MUTED,false);fields[i].extractRenderState(g);}}
             else wrapped(g,common("controls","Select cards or a dial. Arrows adjust; Shift uses larger steps. Enter checks."),28,383,540,MUTED);
             button(g,600,391,76,29,common(type==TaskType.NUCLEAR&&state.stage()==2?"test":"check",type==TaskType.NUCLEAR&&state.stage()==2?"Test":"Check"),x,y,false);
         }

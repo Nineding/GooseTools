@@ -35,7 +35,9 @@ public final class UpdateProgressScreen extends Screen {
             Minecraft.getInstance().setScreenAndShow(parent);
         }
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xFF10161D);
         centered(graphics, title, height / 2 - 76, 0xFFFFFFFF);
         var value = AutoUpdateManager.progress();
@@ -55,7 +57,7 @@ public final class UpdateProgressScreen extends Screen {
                 graphics.text(font, line, left, lineY, 0xFFE0EDF4, false); lineY += font.lineHeight + 2;
             }
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
     private static String mib(long bytes) { return String.format(Locale.ROOT, "%.2f", bytes / 1048576.0); }
     private void centered(GuiGraphicsExtractor graphics, Component text, int y, int color) {

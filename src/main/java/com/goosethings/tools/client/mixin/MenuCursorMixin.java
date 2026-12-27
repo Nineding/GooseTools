@@ -26,8 +26,8 @@ abstract class MenuCursorMixin {
         if(minecraft.level!=goose$cursorLevel){goose$hasCursor=false;goose$cursorLevel=minecraft.level;}
         if(minecraft.level==null||!goose$menu(screen)||minecraft.mouseHandler.isMouseGrabbed())return;
         var window=minecraft.getWindow();
-        goose$cursorX=minecraft.mouseHandler.xpos()/Math.max(1,window.getScreenWidth());
-        goose$cursorY=minecraft.mouseHandler.ypos()/Math.max(1,window.getScreenHeight());
+        goose$cursorX=minecraft.mouseHandler.getScaledXPos(window)/Math.max(1,window.getGuiScaledWidth());
+        goose$cursorY=minecraft.mouseHandler.getScaledYPos(window)/Math.max(1,window.getGuiScaledHeight());
         goose$hasCursor=true;
     }
     @Inject(method="setScreen",at=@At("TAIL"))

@@ -28,9 +28,11 @@ public final class GomokuScreen extends Screen implements ProtectedInputScreen {
     public void updated(BoardPackets.View old, BoardPackets.View next) {
         if (old == null || old.position().id() != next.position().id() || next.position().outcome() != 0) { resignConfirm = false; selected = promotionTarget = -1; claimIntent = false; }
         if (old != null && old.position().id() == next.position().id() && old.position().last() != next.position().last() && next.position().last() >= 0)
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.stone.place")), 1.2F, .55F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.stone.place"))), 1.2F, .55F));
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        float delta = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         g.fill(0, 0, width, height, 0xD9101C20);
         Transform t = transform(); mx = t.x(mouseX); my = t.y(mouseY); hits.clear();
         g.pose().pushMatrix(); g.pose().translate((float) t.x, (float) t.y); g.pose().scale((float) t.scale, (float) t.scale);

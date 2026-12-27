@@ -109,7 +109,9 @@ public final class ShaderInstallConfirmScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xED10161D);
         graphics.text(font, title, width / 2 - font.width(title) / 2,
                 height / 2 - 86, 0xFFFFFFFF, false);
@@ -158,7 +160,7 @@ public final class ShaderInstallConfirmScreen extends Screen {
                         artifactY, 0xFF91DFA6, false);
             }
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

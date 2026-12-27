@@ -36,7 +36,9 @@ final class UpdateRestartScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fill(0, 0, width, height, 0xED10161D);
         centered(graphics, title, height / 2 - 70);
         Component message = failure != null ? failure : AutoUpdateManager.text("countdown",
@@ -49,7 +51,7 @@ final class UpdateRestartScreen extends Screen {
         }
         centered(graphics, AutoUpdateManager.text("restart_hint",
                 "Let the game restart once. If automatic launch is unavailable, reopen it from your launcher."), height / 2 + 15);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     private void centered(GuiGraphicsExtractor graphics, Component text, int y) {

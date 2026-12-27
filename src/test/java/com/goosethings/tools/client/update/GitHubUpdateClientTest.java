@@ -173,18 +173,18 @@ class GitHubUpdateClientTest {
             zip.write(metadata.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             zip.closeEntry();
         }
-        var supported = Map.of("minecraft", "26.3", "fabricloader", "0.19.5", "java", "25",
-                "fabric-api", "0.161.0+26.3", "xaerominimap", "26.5.3", "xaeroworldmap", "1.46.4");
+        var supported = Map.of("minecraft", "26.4.1", "fabricloader", "0.20.1", "java", "25",
+                "fabric-api", "0.170.1+26.4.1", "xaerominimap", "26.6.4", "xaeroworldmap", "1.47.5");
         assertTrue(GitHubUpdateClient.compatible(jar, "1.15.1", metadata.getAsJsonObject("custom").get("goosetools:protocol").getAsInt(), supported));
         var newer = new java.util.HashMap<>(supported);
-        newer.putAll(Map.of("fabricloader", "0.19.6", "java", "26", "fabric-api", "0.164.0+26.3",
-                "xaerominimap", "26.6.1", "xaeroworldmap", "1.47.1"));
+        newer.putAll(Map.of("fabricloader", "0.20.2", "java", "26", "fabric-api", "0.170.2+26.4.1",
+                "xaerominimap", "26.6.5", "xaeroworldmap", "1.47.6"));
         assertTrue(GitHubUpdateClient.compatible(jar, "1.15.1", metadata.getAsJsonObject("custom").get("goosetools:protocol").getAsInt(), newer));
-        newer.putAll(Map.of("fabricloader", "1.0.0", "fabric-api", "1.0.0+26.3",
+        newer.putAll(Map.of("fabricloader", "1.0.0", "fabric-api", "1.0.0+26.4.1",
                 "xaerominimap", "99.0.0", "xaeroworldmap", "99.0.0"));
         assertTrue(GitHubUpdateClient.compatible(jar, "1.15.1", metadata.getAsJsonObject("custom").get("goosetools:protocol").getAsInt(), newer));
-        for (var belowMinimum : Map.of("fabricloader", "0.19.4", "java", "24",
-                "fabric-api", "0.160.0+26.3", "xaerominimap", "26.5.2", "xaeroworldmap", "1.46.3").entrySet()) {
+        for (var belowMinimum : Map.of("minecraft", "26.3", "fabricloader", "0.20.0", "java", "24",
+                "fabric-api", "0.170.0+26.4.1", "xaerominimap", "26.6.3", "xaeroworldmap", "1.47.4").entrySet()) {
             var invalid = new java.util.HashMap<>(supported);
             invalid.put(belowMinimum.getKey(), belowMinimum.getValue());
             assertFalse(GitHubUpdateClient.compatible(jar, "1.15.1", metadata.getAsJsonObject("custom").get("goosetools:protocol").getAsInt(), invalid), belowMinimum.getKey());

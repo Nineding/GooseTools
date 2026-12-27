@@ -6,7 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
@@ -315,7 +315,7 @@ public final class GgdMapElementRenderer
     }
 
     private static void drawAtlasIcon(MinimapElementGraphics graphics, String spritePath, int x, int y, int size) {
-        graphics.blit(atlasSprite(spritePath), x, y, size, size, RenderPipelines.GUI_TEXTURED);
+        graphics.blit(atlasSprite(spritePath), x, y, size, size, net.minecraft.client.gui.GuiPipeline.TEXTURED.pipeline());
     }
 
     private static void drawAtlasIcon(GuiGraphicsExtractor graphics, String spritePath) {
@@ -327,7 +327,7 @@ public final class GgdMapElementRenderer
     }
 
     private static void drawAtlasIcon(GuiGraphicsExtractor graphics, String spritePath, int x, int y, int size) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, atlasSprite(spritePath), x, y, size, size);
+        graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, atlasSprite(spritePath), x, y, size, size);
     }
 
     private static TextureAtlasSprite atlasSprite(String spritePath) {

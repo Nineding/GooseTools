@@ -3,7 +3,8 @@ package com.goosethings.tools.client.broodkeeper;
 import com.goosethings.tools.broodkeeper.BroodkeeperChick;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -36,7 +37,7 @@ public final class BroodkeeperChickRenderer extends EntityRenderer<BroodkeeperCh
     private static final float[] FLAP = {10, 85};
 
     public static void register() {
-        EntityRendererRegistry.register(BroodkeeperChick.type(), BroodkeeperChickRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, BroodkeeperChick.type(), BroodkeeperChickRenderer::new);
     }
 
     private BroodkeeperChickRenderer(EntityRendererProvider.Context context) {
@@ -76,7 +77,7 @@ public final class BroodkeeperChickRenderer extends EntityRenderer<BroodkeeperCh
         state.carried = chick.carrierId() >= 0;
         state.yaw = chick.getYRot(partial);
         state.gait = chick.walkAnimation.position(partial) / 12;
-        state.gaitWeight = Mth.clamp(chick.walkAnimation.speed(partial) * 3, 0, 1);
+        state.gaitWeight = Math.clamp(chick.walkAnimation.speed(partial) * 3, 0, 1);
         LivingEntity holder = carrier(chick);
         if (holder != null) {
             state.yaw = bodyYaw(holder, partial);
