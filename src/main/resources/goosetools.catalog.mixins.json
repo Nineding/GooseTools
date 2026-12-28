@@ -12,6 +12,7 @@
     "PunchySpatialMixin",
     "PunchyEmoteMixin",
     "PunchyExpressionsMixin",
+    "VeteranFovMixin",
     "VeteranUseMixin",
     "VeteranPlayerMixin",
     "VeteranFluidMixin",

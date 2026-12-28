@@ -31,7 +31,7 @@ def build(directory):
         jar.getinfo("network/goose/manhunt/catalog/Catalog.class")
         jar.getinfo("network/goose/manhunt/catalog/Veteran.class")
         mixins = json.loads(jar.read("goosetools.catalog.mixins.json"))["client"]
-        for name in ("VeteranUseMixin", "VeteranPlayerMixin", "VeteranFluidMixin",
+        for name in ("VeteranFovMixin", "VeteranUseMixin", "VeteranPlayerMixin", "VeteranFluidMixin",
                      "PunchyConfigMixin", "PunchyMovesMixin", "PunchyCameraMixin",
                      "PunchyCameraSettingsMixin", "PunchySpatialMixin", "PunchyEmoteMixin",
                      "PunchyExpressionsMixin", "PunchyRenderMixin"):

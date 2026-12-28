@@ -5,7 +5,7 @@ master	compass	大师罗盘	右键用粒子指示最近的同维度敌人	1
 vorpal	iron_sword	斩首剑	亡灵杀手 III · 节肢杀手 III · 抢夺 I	1	
 sharp	enchanted_book	锋利之书	锋利 I	1	
 power	enchanted_book	力量之书	力量 I	1	
-dragon_sword	diamond_sword	龙之剑	钻石剑 · 命中额外造成 2 点真实伤害	1	
+dragon_sword	diamond_sword	龙之剑	钻石剑 · 满蓄力直接命中额外造成 2 点真实伤害	1	
 leathers	leather	皮革合成	获得 3 张皮革	1	
 protect	enchanted_book	保护之书	保护 I	1	
 projectile	enchanted_book	爆炸保护之书	爆炸保护 X · 铁砧上与防具合并	1	
@@ -86,7 +86,7 @@ royale/student_bow	bow	学徒之弓	力量 II → V · 耐久 III · 每 5 分�
 royale/vorpal	diamond_sword	斩首剑	锋利 III · 亡灵杀手 V · 节肢杀手 V · 抢夺 III	1	netherite_sword
 royale/sharp	enchanted_book	锋利之书	锋利 IV	1	
 royale/power	enchanted_book	力量之书	力量 IV	1	
-royale/dragon_sword	diamond_sword	龙之剑	钻石剑 · 命中额外造成 2 点真实伤害	1	netherite_sword
+royale/dragon_sword	diamond_sword	龙之剑	钻石剑 · 满蓄力直接命中额外造成 2 点真实伤害	1	netherite_sword
 royale/leathers	leather	皮革合成	获得 16 张皮革	1	
 royale/protect	enchanted_book	保护之书	保护 IV	1	
 royale/projectile	enchanted_book	爆炸保护之书	爆炸保护 X · 耐久 III · 铁砧费用 3 级	1	
