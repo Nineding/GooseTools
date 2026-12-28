@@ -32,7 +32,7 @@ public final class BlackoutSettingsScreen extends Screen {
             button.setMessage(promptLabel());
         }).bounds(left, top + 24, 260, 20).build());
         addRenderableWidget(Button.builder(Component.translatableWithFallback(
-                "screen.goosetools.blackout.recommended_shader", "Set up recommended shader"),
+                "screen.goosetools.blackout.recommended_shader", "Apply GooseTools shader preset"),
                 button -> RecommendedShaderManager.requestSetup(this))
                 .bounds(left, top + 48, 260, 20).build());
         addRenderableWidget(Button.builder(Component.translatableWithFallback(
