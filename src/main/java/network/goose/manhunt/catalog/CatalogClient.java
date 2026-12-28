@@ -52,6 +52,7 @@ public final class CatalogClient implements ClientModInitializer {
     }
 
     @Override public void onInitializeClient() {
+        PunchyCompat.initialize();
         jei = FabricLoader.getInstance().isModLoaded("jei");
         var registry = PayloadTypeRegistry.clientboundPlay();
         registry.register(Snapshot.TYPE, Snapshot.CODEC);
