@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.19.6 - 2026-12-28
+
+- 进入大逃杀子服后暂停 Punchy 第一人称动画、Punchy Moves 的角色动作与相机接管、Punchy Expressions 的表情。切服或断线后按原设置恢复，不需要手动开关或安装这些可选模组。
+- GooseManhunt 3.0.24 将仙人掌纳入阵营投票，开局后仅向选中的队伍显示该配方。
+- 适用于 Minecraft 26.4.1、Java 25、GooseThings 1.19.0。鹅鸭杀客户端与后端均需 1.19.6，协议保持 52。
+
 ## 1.19.5 - 2026-12-28
 
 - 进入大逃杀子服后，GooseTools 自动接管特制物品模型、配方图鉴、锻造分类、对局地图和久经沙场。仙人掌配方由 GooseManhunt 3.0.22 或更高版本下发。请移出独立的 GooseManhuntCatalog。
