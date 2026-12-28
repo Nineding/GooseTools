@@ -46,6 +46,10 @@ public final class CatalogClient implements ClientModInitializer {
 
     public static boolean blocked() { return backend.blocked(); }
     public static boolean manhunt() { return backend == Backend.MANHUNT; }
+    static boolean owns(ClientPacketListener listener) {
+        return listener != null && owner == listener && listener == Minecraft.getInstance().getConnection()
+                && listener.isAcceptingMessages();
+    }
 
     @Override public void onInitializeClient() {
         jei = FabricLoader.getInstance().isModLoaded("jei");
@@ -54,6 +58,7 @@ public final class CatalogClient implements ClientModInitializer {
         registry.register(BattleMap.Packet.TYPE, BattleMap.Packet.CODEC);
         registry.register(BattleMap.Moving.TYPE, BattleMap.Moving.CODEC);
         registry.register(SurfaceSheet.Packet.TYPE, SurfaceSheet.Packet.CODEC);
+        registry.register(Veteran.State.TYPE, Veteran.State.CODEC);
 
         ClientConfigurationConnectionEvents.INIT.register((handler, client) ->
                 client.execute(() -> reset(null, Backend.SWITCHING)));
@@ -67,7 +72,10 @@ public final class CatalogClient implements ClientModInitializer {
                 transition(backend.catalog());
                 if (jei && manhunt()) Catalog.receive(packet.data());
             });
-            // Terrain may precede the first recipe snapshot on a mid-game reconnect.
+            // Terrain and talent updates can precede the first catalog on reconnect.
+            ClientPlayNetworking.registerReceiver(Veteran.State.TYPE, (packet, context) -> {
+                if (current(handler, context)) Veteran.update(packet.enabled());
+            });
             ClientPlayNetworking.registerReceiver(BattleMap.Packet.TYPE, (packet, context) -> {
                 if (current(handler, context)) BattleMap.receive(packet.data(), false);
             });
@@ -140,6 +148,7 @@ public final class CatalogClient implements ClientModInitializer {
     }
 
     private static void clearMatch() {
+        Veteran.update(false);
         BattleMap.reset();
         if (jei) Catalog.disconnect();
     }

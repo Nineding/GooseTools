@@ -10,7 +10,7 @@ import xaero.hud.render.util.MultiTextureRenderUtil;
 /** One quad under the native tiles. Xaero clips, rotates and scales it along with its terrain. */
 public final class MiniSurface {
     public static void draw(Object session,PoseStack pose,Vec3 camera,Object renderer){
-        var v=BattleMap.current;
+        var v=BattleMap.view();
         if(v==null)return;
         int side=v.size(),lo=Math.floorDiv(-side,2);
         int x=(int)Math.floor(camera.x),z=(int)Math.floor(camera.z);

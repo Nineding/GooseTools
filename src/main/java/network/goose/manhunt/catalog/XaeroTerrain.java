@@ -7,7 +7,7 @@ import xaero.map.WorldMapSession;
 /** Optional Xaero World Map integration. Let already mapped chunks show through at native resolution. */
 public final class XaeroTerrain {
     public static void draw(GuiGraphicsExtractor g,double cameraX,double cameraZ,double scale,double screenScale){
-        var v=BattleMap.current;
+        var v=BattleMap.view();
         if(v==null||v.dimension()!=0||!SurfaceSheet.ready(v.size())||!(scale>0)||!(screenScale>0))return;
         var session=WorldMapSession.getCurrentSession();
         if(session==null)return;
