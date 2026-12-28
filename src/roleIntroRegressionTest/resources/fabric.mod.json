@@ -6,7 +6,7 @@
   "environment": "*",
   "entrypoints": {
     "client": ["com.goosethings.tools.client.hud.RoleIntroRegression"],
-    "server": ["com.goosethings.tools.intro.BlindDuckServerSmoke"]
+    "server": ["com.goosethings.tools.intro.BlindDuckServerSmoke", "com.goosethings.tools.meeting.MeetingSeatServerSmoke"]
   },
   "depends": { "goosetools": "*" }
 }
