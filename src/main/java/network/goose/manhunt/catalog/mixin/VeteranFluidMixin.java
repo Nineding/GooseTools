@@ -13,7 +13,10 @@ abstract class VeteranFluidMixin {
         return Veteran.active(this)?1f:factor;
     }
     // Match the steady ground speed while retaining lava's vertical physics and damage.
-    @ModifyConstant(method="travelInLava",constant=@Constant(floatValue=.02f,ordinal=0))
+    // GooseThings adjusts the vanilla 0.02 constant for Cuckoo children. Compose at the call site
+    // so both mixins apply, regardless of mod order, and preserve the incoming value outside Manhunt.
+    @ModifyArg(method = "travelInLava", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V"), index = 0)
     private float gooseLava(float acceleration){
         return Veteran.active(this)?((LivingEntity)(Object)this).getSpeed()*.5f/(1-.546f):acceleration;
     }
