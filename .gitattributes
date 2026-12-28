@@ -6,6 +6,7 @@
 *.json text eol=lf
 *.md text eol=lf
 *.properties text eol=lf
+src/main/resources/goosemanhunt-catalog.tsv text eol=lf whitespace=-blank-at-eol
 gradlew text eol=lf
 
 *.jar binary

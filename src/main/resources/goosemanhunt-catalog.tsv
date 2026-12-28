@@ -1,0 +1,140 @@
+student_helm	iron_helmet	学徒头盔	获得后计时 · 成长提高保护，最高 III	1	
+student_sword	iron_sword	学徒之剑	获得后计时 · 成长提高锋利，最高 IV	1	
+student_bow	bow	学徒之弓	获得后计时 · 成长提高力量，最高 IV	1	
+master	compass	大师罗盘	右键用粒子指示最近的同维度敌人	1	
+vorpal	iron_sword	斩首剑	亡灵杀手 III · 节肢杀手 III · 抢夺 I	1	
+sharp	enchanted_book	锋利之书	锋利 I	1	
+power	enchanted_book	力量之书	力量 I	1	
+dragon_sword	diamond_sword	龙之剑	钻石剑 · 命中额外造成 2 点真实伤害	1	
+leathers	leather	皮革合成	获得 3 张皮革	1	
+protect	enchanted_book	保护之书	保护 I	1	
+projectile	enchanted_book	爆炸保护之书	爆炸保护 X · 铁砧上与防具合并	1	
+dragon_armor	diamond_chestplate	龙之胸甲	保护 IV 钻石胸甲	1	
+dust	glowstone_dust	光之粉尘	获得 8 份萤石粉	1	
+wart	nether_wart	酿造神器	获得 3 个下界疣	1	
+nectar	potion	花蜜	生命恢复 II · 12 秒	1	
+rod	blaze_rod	下界神器	获得 1 根烈焰棒	1	
+meal	cooked_beef	美味大餐	快速烹制 6 块牛排	1	
+tough	potion	坚韧药水	抗性提升 I · 45 秒	1	
+spikes	leather_chestplate	荆棘护甲	保护 IV · 荆棘 III	1	
+league	diamond_boots	七里靴	保护 II · 摔落保护 IV	1	
+iron_eco	iron_ingot	高效炼铁	6 块粗铁制成 8 个铁锭	1	
+obs	obsidian	黑曜石合成	获得 4 块黑曜石，返还空桶	1	
+tarn	diamond_helmet	塔恩头盔	保护 II · 水下呼吸 III · 水下速掘	1	
+philo	diamond_pickaxe	贤者之镐	时运 III · 基础 3 次采掘	1	
+xp	experience_bottle	经验包	获得 12 瓶附魔之瓶	1	
+anvil_light	anvil	轻型铁砧	低成本铁砧	1	
+table	enchanting_table	轻型附魔台	低成本附魔台	1	
+thoth	enchanted_book	托特之书	锋利 IV · 力量 IV · 火焰保护 IV · 耐久 III	1	
+eve	apple	夏娃的诱惑	获得 2 个苹果	1	
+fruit	melon_slice	治愈果实	食用恢复 3 颗心	1	
+holy	potion	圣水	伤害吸收 IV · 60 秒	1	
+light	golden_apple	轻型金苹果	四金锭制成金苹果	1	
+gold_head	player_head	黄金头颅	右键恢复 4 颗心和伤害吸收 II	1	
+pandora	chest	潘多拉魔盒	右键随机获得奖励或负面效果	1	
+panacea	potion	万灵药	恢复 6 颗心和伤害吸收 III	1	
+cupid	bow	丘比特之弓	力量 III · 火矢	1	
+arrows	arrow	高效制箭	获得 24 支箭	1	
+horse_gear	saddle	马鞍	快捷制作马鞍	1	
+velocity	splash_potion	迅捷药水	喷溅型速度 III · 15 秒	1	
+fenrir	bone	芬里尔	右键召唤一只强化驯服狼	1	
+forge	furnace	锻炉	副手放原矿，右键每次熔炼最多 8 个，共 4 次	1	
+quick	iron_pickaxe	快速镐	效率 III 的铁镐	1	
+lumber	iron_axe	伐木斧	砍倒相连原木，每次最多 48 块	1	
+enhance	book	强化之书	副手放未附魔装备，右键进行 30 级附魔	1	
+gold_eco	gold_ingot	黄金包	6 块粗金制成 8 个金锭	1	
+cane	sugar_cane	甘蔗增殖	获得 8 个甘蔗	1	
+bag	rabbit_hide	背包	右键打开，独立储存 27 格，禁止嵌套	1	
+fusion	diamond_chestplate	融合护甲	融合钻石防具，获得保护 V 耐久 III 胸甲	1	
+lucky	shears	幸运剪刀	低于 5 心合成，剪树叶有 20% 概率掉落苹果	1	
+deep	fishing_rod	深渊钓竿	低于 5 心合成，低血量钓金，高血量可能钓到怪物	1	
+swan	diamond_sword	天鹅挽歌	低血孤军合成 · 生命越低伤害越高	1	
+treasure	map	黄金国藏宝图	低血孤军合成 · 右键查看远方补给，到达后领取	1	
+thunder	diamond_axe	雷神之斧	命中触发雷击，冷却 8 秒	1	
+king	diamond_sword	王者之剑	命中释放无地形破坏的爆炸，冷却 10 秒	1	
+wind	iron_sword	安都瑞尔之剑	手持获得速度 I 与抗性 I	1	
+scythe	diamond_hoe	死神镰刀	附加目标当前生命 20% 伤害，恢复一半，冷却 8 秒	1	
+bloodlust	diamond_sword	嗜血之剑	有效击杀时锋利升级，最高 V	1	
+artemis	bow	阿尔忒弥斯之弓	25% 概率引导箭矢追踪前方敌人	1	
+modular	bow	多功能弓	潜行左键轮换击退、毒素、雷电	1	
+mark	snowball	死亡标记	右键投掷，命中增加 5% 伤害，最多 5 层	1	
+exodus	diamond_helmet	出埃及记	攻击命中时触发恢复，冷却 5 秒	1	
+levi	diamond_leggings	利维坦之皮	保护 IV · 水中呼吸和海豚的恩惠	1	
+hermes	diamond_boots	赫尔墨斯之靴	移动速度 +10%	1	
+vidar	diamond_boots	维达尔之靴	深海探索者 III · 弹射物保护 IV · 荆棘 II	1	
+barb	diamond_chestplate	野蛮人胸甲	穿戴获得力量 I 与抗性 I	1	
+warlock	diamond_leggings	术士护腿	按已损生命比例减伤，最高 30%	1	
+ichor	splash_potion	神血之瓶	喷溅型高强度瞬间伤害	1	
+cleanse	splash_potion	净化之瓶	喷溅清除敌方增益，封锁治疗 10 秒	1	
+deus	potion	机械降神	合成消耗一半当前生命，抗性 V 持续 15 秒	1	
+vital	splash_potion	生命药水	喷溅使友军恢复，敌人虚弱和缓慢	1	
+ambrosia	honey_bottle	众神甘露	副手放治疗、恢复、速度或力量药水，右键强化至 III	1	
+cornu	golden_carrot	丰饶之角	持续饱和 45 秒与恢复 II 10 秒	1	
+fate	chest	命运宝箱	随机获得速度与吸收或承担负面效果	1	
+voidbox	ender_chest	虚空箱	右键设置锚点，再次使用传送返回，同维度有效	1	
+dice	quartz	众神骰子	抽取一件其他终极成品，禁止连抽	1	
+call	chest	命运召唤	在身旁生成一个装有随机配方材料的箱子	1	
+essence	experience_bottle	世界树精华	为在线可作战队友和自己提供 8 级经验	1	
+tablets	enchanted_book	命运石板	锋利 V · 力量 V · 耐久 III · 火焰附加 II	1	
+seal	prismarine_crystals	专家印记	副手放附魔装备，右键使现有附魔提高一级	1	
+king_rod	fishing_rod	王者钓竿	海之眷顾 III · 饵钓 III · 额外战利品	1	
+miner	diamond_pickaxe	矿工祝福	每挖 10 个天然矿石提高效率和锋利，并恢复生命	1	
+steed	saddle	无畏战马	右键召唤高速骷髅马	1	
+royale/student_helm	diamond_helmet	学徒头盔	保护 II → V · 耐久 III · 每 5 分钟成长	1	netherite_helmet
+royale/student_sword	diamond_sword	学徒之剑	锋利 II → V · 耐久 III · 每 5 分钟成长	1	netherite_sword
+royale/student_bow	bow	学徒之弓	力量 II → V · 耐久 III · 每 5 分钟成长	1	
+royale/vorpal	diamond_sword	斩首剑	锋利 III · 亡灵杀手 V · 节肢杀手 V · 抢夺 III	1	netherite_sword
+royale/sharp	enchanted_book	锋利之书	锋利 IV	1	
+royale/power	enchanted_book	力量之书	力量 IV	1	
+royale/dragon_sword	diamond_sword	龙之剑	钻石剑 · 命中额外造成 2 点真实伤害	1	netherite_sword
+royale/leathers	leather	皮革合成	获得 16 张皮革	1	
+royale/protect	enchanted_book	保护之书	保护 IV	1	
+royale/projectile	enchanted_book	爆炸保护之书	爆炸保护 X · 耐久 III · 铁砧费用 3 级	1	
+royale/dragon_armor	netherite_chestplate	龙之胸甲	保护 IV · 耐久 III · 下界合金胸甲	1	
+royale/dust	glowstone_dust	光之粉尘	萤石粉 ×16 ＋ 烈焰粉 ×4	1	
+royale/wart	brewing_stand	酿造神器	酿造台 ×1 ＋ 下界疣 ×6 ＋ 烈焰棒 ×2	1	
+royale/nectar	potion	花蜜	立即恢复 4 心 · 生命恢复 II、速度 II 各 15 秒	1	
+royale/rod	potion	不灭灵药	每份 2 瓶 · 恢复 6 心 · 吸收 IV 60 秒|抗性 II 20 秒 · 速度 II 30 秒 · 抗火 90 秒|清除中毒、凋零、缓慢、虚弱和失明|每人冷却 60 秒 · 不能解除禁疗	1	
+royale/meal	cooked_beef	美味大餐	牛排 ×24 ＋ 金胡萝卜 ×4	1	
+royale/tough	potion	坚韧药水	抗性提升 II 60 秒 · 抗火 180 秒	1	
+royale/spikes	diamond_chestplate	荆棘护甲	保护 IV · 荆棘 III · 耐久 III	1	netherite_chestplate
+royale/league	diamond_boots	七里靴	保护 II · 摔落保护 IV	1	netherite_boots
+royale/iron_eco	iron_ingot	高效炼铁	4 块粗铁制成 16 个铁锭	1	
+royale/tarn	diamond_helmet	塔恩头盔	保护 IV · 水下呼吸 III · 水下速掘 · 耐久 III	1	netherite_helmet
+royale/philo	diamond_pickaxe	贤者之镐	时运 III · 基础 2 次采掘	1	netherite_pickaxe
+royale/xp	experience_bottle	经验包	获得 48 瓶附魔之瓶	1	
+royale/anvil_light	anvil	轻型铁砧	5 个铁锭制成铁砧	1	
+royale/table	enchanting_table	轻型附魔台	附魔台 ×1 ＋ 书架 ×15 ＋ 青金石 ×32	1	
+royale/eve	apple	夏娃的诱惑	获得 12 个苹果	1	
+royale/fruit	melon_slice	治愈果实	食用恢复 5 心、饱和 10 秒 · 满饥饿可食用	1	
+royale/holy	potion	圣水	伤害吸收 VI 120 秒 · 生命恢复 II 10 秒	1	
+royale/gold_head	player_head	黄金头颅	右键恢复 8 心 · 吸收 IV 60 秒 · 抗性 I 20 秒	1	
+royale/pandora	chest	潘多拉魔盒	右键独立抽取两次奖励 · 无负面效果	1	
+royale/panacea	potion	万灵药	恢复 10 心 · 吸收 V 60 秒 · 生命恢复 III 10 秒	1	
+royale/arrows	arrow	高效制箭	箭 ×64 ＋ 光灵箭 ×16	1	
+royale/horse_gear	saddle	战马召唤鞍	右键召唤已驯服战马 · 自带鞍和铁马铠	1	
+royale/velocity	splash_potion	迅捷药水	每份 2 瓶 · 喷溅速度 III、跳跃提升 II 各 30 秒	1	
+royale/forge	furnace	锻炉	副手放原矿，右键每次熔炼最多 64 个，共 5 次	1	
+royale/quick	diamond_pickaxe	快速镐	效率 V · 耐久 III	1	netherite_pickaxe
+royale/lumber	diamond_axe	伐木斧	效率 V · 耐久 III · 连锁砍伐最多 128 块	1	netherite_axe
+royale/gold_eco	gold_ingot	黄金包	4 块粗金制成 12 个金锭	1	
+royale/cane	sugar_cane	甘蔗增殖	甘蔗 ×32 ＋ 书 ×8	1	
+royale/bag	rabbit_hide	背包	右键打开 54 格独立背包 · 禁止嵌套	1	
+royale/fusion	diamond_chestplate	融合护甲	融合钻石防具，获得保护 V 耐久 III 胸甲	1	netherite_chestplate
+royale/lucky	shears	幸运剪刀	剪天然树叶有 40% 概率掉苹果，另有 5% 掉金苹果	1	
+royale/deep	fishing_rod	深渊钓竿	饵钓 III · 海之眷顾 III|50% 钓到 4 金锭，10% 钓到金苹果	1	
+royale/swan	diamond_sword	天鹅挽歌	低于半血可合成 · 锋利 IV · 耐久 III|按已损生命比例增伤，最高 65%	1	netherite_sword
+royale/treasure	map	黄金国藏宝图	低于半血且队内仅剩自己时可合成|右键查看远方补给，到达后领取	1	
+royale/thunder	diamond_axe	雷神之斧	命中触发雷击，冷却 8 秒	1	netherite_axe
+royale/king	diamond_sword	王者之剑	命中释放无地形破坏的爆炸，冷却 10 秒	1	netherite_sword
+royale/scythe	diamond_hoe	死神镰刀	附加目标当前生命 20% 伤害，恢复一半，冷却 8 秒	1	netherite_hoe
+royale/bloodlust	diamond_sword	嗜血之剑	有效击杀时锋利升级，最高 V	1	netherite_sword
+royale/exodus	diamond_helmet	出埃及记	攻击命中时触发恢复，冷却 5 秒	1	netherite_helmet
+royale/levi	diamond_leggings	利维坦之皮	保护 IV · 水中呼吸和海豚的恩惠	1	netherite_leggings
+royale/hermes	diamond_boots	赫尔墨斯之靴	移动速度 +10%	1	netherite_boots
+royale/vidar	diamond_boots	维达尔之靴	深海探索者 III · 弹射物保护 IV · 荆棘 II	1	netherite_boots
+royale/barb	diamond_chestplate	野蛮人胸甲	穿戴获得力量 I 与抗性 I	1	netherite_chestplate
+royale/warlock	diamond_leggings	术士护腿	按已损生命比例减伤，最高 30%	1	netherite_leggings
+royale/miner	diamond_pickaxe	矿工祝福	每挖 10 个天然矿石提高效率和锋利，并恢复生命	1	netherite_pickaxe
+student_axe	diamond_axe	学徒战斧	锋利 I → V · 每 5 分钟成长	1	netherite_axe
+blast_pack	tnt	矿用炸药	TNT ×12 ＋ 打火石 ×1	0	

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.19.3 - 2026-12-28
+
+- GooseTools 内置 GooseManhunt Catalog 1.9.0 的图鉴、装备模型、锻造分类和对局地图功能。升级前请移走独立的 GooseManhuntCatalog JAR。
+- 在大逃杀子服启用已安装的 JEI 和 Jade，隐藏 Jade 的所有实体血量。大厅自动关闭，鹅鸭杀强制禁用。两边的小地图规则沿用原设置。
+- JEI 和 Jade 仍为可选客户端模组。[双玩法安装与验证说明](docs/unified-client.md)列出适配版本和整合包生成方式。
+- 鹅鸭杀服务端与客户端同步升级到 1.19.3，协议保持 52。大逃杀服继续使用 GooseManhunt 和 JEIPaperBridge。
+
 ## 1.19.2 - 2026-12-28
 
 - 鹅鸭杀默认光影预设沿用 Complementary Reimagined r5.9.3 与 Euphoria Patches 1.10.5 的 49 项画面设置。首次配置、点击「自动配置鹅鸭杀光影」及安装重启后均使用同一预设，继续使用当前兼容的光影版本。

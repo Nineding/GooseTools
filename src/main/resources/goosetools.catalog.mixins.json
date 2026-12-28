@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "package": "network.goose.manhunt.catalog.mixin",
+  "plugin": "network.goose.manhunt.catalog.CatalogMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "JeiSubtypeMixin",
+    "ModelMixin",
+    "ArmorMixin",
+    "BattleRadarMixin",
+    "BattleMiniMixin",
+    "BattleMapMixin",
+    "SurfaceOnlyMixin",
+    "MiniSurfaceMixin",
+    "MapClipMixin",
+    "CommandBoxAccessor",
+    "JeiLifecycleMixin",
+    "JeiInputMixin",
+    "JeiOverlayMixin",
+    "JeiGuiMixin",
+    "JeiRecipesMixin",
+    "JadeHealthMixin",
+    "JadeKeysMixin",
+    "JadeTickMixin",
+    "JadeOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

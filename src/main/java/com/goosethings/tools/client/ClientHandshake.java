@@ -28,6 +28,7 @@ public final class ClientHandshake {
             context.responseSender().sendPacket(new ClientModListPayloads.Report(payload.nonce(), modIds));
         });
         ClientPlayNetworking.registerGlobalReceiver(GooseToolsPayloads.HelloS2C.TYPE, (payload, context) -> {
+            network.goose.manhunt.catalog.CatalogClient.gooseHandshake(context);
             context.client().execute(() -> checkServerVersion(payload.version(), payload.protocol()));
             context.responseSender().sendPacket(new GooseToolsPayloads.HelloC2S(
                     GooseTools.PROTOCOL_VERSION,
