@@ -13,6 +13,7 @@ public final class CatalogMixinPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         if (target.startsWith("mezz.jei.")) return FabricLoader.getInstance().isModLoaded("jei");
         if (target.startsWith("snownee.jade.")) return FabricLoader.getInstance().isModLoaded("jade");
+        if (target.startsWith("squeek.appleskin.")) return FabricLoader.getInstance().isModLoaded("appleskin");
         return true;
     }
 
