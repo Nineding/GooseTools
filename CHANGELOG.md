@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19.4 - 2026-12-28
+
+- 进入鹅鸭杀子服时自动关闭 AppleSkin 的食物 HUD、食物提示和调试显示，离开后恢复个人设置。AppleSkin 仍为可选模组，服主须在启用模组准入时放行 appleskin。
+- 客户端与鹅鸭杀后端同步升级至 1.19.4，协议保持 52，配套 GooseThings 1.19.0。
+
 ## 1.19.3 - 2026-12-28
 
 - GooseTools 内置 GooseManhunt Catalog 1.9.0 的图鉴、装备模型、锻造分类和对局地图功能。升级前请移走独立的 GooseManhuntCatalog JAR。

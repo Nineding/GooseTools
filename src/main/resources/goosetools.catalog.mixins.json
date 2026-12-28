@@ -22,7 +22,10 @@
     "JadeHealthMixin",
     "JadeKeysMixin",
     "JadeTickMixin",
-    "JadeOverlayMixin"
+    "JadeOverlayMixin",
+    "AppleSkinHudMixin",
+    "AppleSkinTooltipMixin",
+    "AppleSkinDebugMixin"
   ],
   "injectors": {
     "defaultRequire": 1
