@@ -46,6 +46,8 @@ public final class MandatoryHandshake {
             UUID playerId = player.getUUID();
             clear(playerId);
 
+            // Carpet shadows reuse the player's UUID but have no client. Leave them unverified.
+            if (player.getClass().getName().equals("carpet.patches.EntityPlayerMPFake")) return;
             if (!handler.isAcceptingMessages() || ClientModAdmission.rejectPlayChannels(handler)) return;
             if (!ServerPlayNetworking.canSend(player, GooseToolsPayloads.HelloS2C.TYPE)) {
                 handler.disconnect(Component.translatableWithFallback(
