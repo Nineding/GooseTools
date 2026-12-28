@@ -21,7 +21,7 @@ import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
-/** Coordinates immediate POPULAR-preset activation and the consented post-match installer. */
+/** Coordinates immediate GooseTools shader setup and the consented post-match installer. */
 public final class RecommendedShaderManager {
     private static Path pendingManifest;
     private static boolean restartArmed;
@@ -43,9 +43,7 @@ public final class RecommendedShaderManager {
                     && pendingManifest == null && !restartArmed
                     && (++activationTicks % 40) == 0) {
                 if (tryApplyRecommended()) {
-                    GgdClientPreferences.setRecommendedShaderPending(false);
-                    tell("message.goosetools.shader.applied",
-                            "Complementary Reimagined + Euphoria POPULAR is active.");
+                    announceApplied();
                 }
             }
             if (restartArmed && restartTicks >= 0) {
@@ -77,9 +75,7 @@ public final class RecommendedShaderManager {
         }
         lastSetupRequest = now;
         if (hasRuntimeMods() && tryApplyRecommended()) {
-            GgdClientPreferences.setRecommendedShaderPending(false);
-            tell("message.goosetools.shader.applied",
-                    "Complementary Reimagined + Euphoria POPULAR is active.");
+            announceApplied();
             if (returnScreen != null) client.setScreenAndShow(returnScreen);
             return;
         }
@@ -224,10 +220,10 @@ public final class RecommendedShaderManager {
         }
         Path irisConfig = FabricLoader.getInstance().getConfigDir().resolve("iris.properties");
         try {
-            PopularProfile.backup(irisConfig);
-            PopularProfile.apply(patched);
+            GgdShaderProfile.backup(irisConfig);
+            GgdShaderProfile.apply(patched);
             IrisCompat.enable(patched.getFileName().toString());
-            GooseTools.LOGGER.info("Applied Euphoria POPULAR profile to {}", patched.getFileName());
+            GooseTools.LOGGER.info("Applied GooseTools shader preset to {}", patched.getFileName());
             return true;
         } catch (IOException | ReflectiveOperationException | LinkageError exception) {
             GooseTools.LOGGER.error("Could not apply recommended shader profile", exception);
@@ -237,10 +233,10 @@ public final class RecommendedShaderManager {
         }
     }
 
-    static void announceImmediateApplied() {
+    static void announceApplied() {
         GgdClientPreferences.setRecommendedShaderPending(false);
         tell("message.goosetools.shader.applied",
-                "Complementary Reimagined + Euphoria POPULAR is active.");
+                "The GooseTools preset for Complementary Reimagined + Euphoria is active.");
     }
 
     static boolean tryApplyRecommended() {

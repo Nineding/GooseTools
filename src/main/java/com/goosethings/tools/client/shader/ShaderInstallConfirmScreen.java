@@ -94,9 +94,9 @@ public final class ShaderInstallConfirmScreen extends Screen {
             }
             status = Component.translatableWithFallback(
                     "screen.goosetools.shader_install.applying_now",
-                    "Applying the POPULAR profile and enabling Iris...").getString();
+                    "Applying the GooseTools shader preset and enabling Iris...").getString();
             if (RecommendedShaderManager.applyPrepared(patched)) {
-                RecommendedShaderManager.announceImmediateApplied();
+                RecommendedShaderManager.announceApplied();
                 Minecraft.getInstance().setScreenAndShow(parent);
             } else {
                 error = Component.translatableWithFallback(
@@ -123,7 +123,7 @@ public final class ShaderInstallConfirmScreen extends Screen {
         } else if (!plan.requiresRestart()) {
             warning = Component.translatableWithFallback(
                     "screen.goosetools.shader_install.explanation_now",
-                    "All required Fabric mods are already loaded. GooseTools will install only the missing Complementary shader if needed, generate its Euphoria patch, apply POPULAR and enable it immediately. No restart is needed.");
+                    "All required mods are loaded. GooseTools will install Complementary if missing, generate the Euphoria patch and apply the GooseTools preset. Other shader options are preserved. No restart is needed.");
         } else if (launch.automatic()) {
             warning = Component.translatableWithFallback(
                         "screen.goosetools.shader_install.explanation",

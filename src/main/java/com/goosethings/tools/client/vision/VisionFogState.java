@@ -218,6 +218,11 @@ public final class VisionFogState {
     }
 
     public static void applyTo(FogData fog, Camera camera) {
+        applyTo(fog, camera, camera != null && strength >= 1.0F && !horizontalCylinder
+                && IrisShaderCompat.shouldRenderVisionMask());
+    }
+
+    static void applyTo(FogData fog, Camera camera, boolean shaders) {
         // Birdwatcher uses a 2-block shell with a forward opening. Radial fog would
         // incorrectly close that opening before its configured 2x observation range.
         if (strength <= 0.001F || birdwatcherLimitedActive()) {
@@ -243,10 +248,14 @@ public final class VisionFogState {
             return;
         }
 
+        // Some packs (including Euphoria) apply vanilla fog before our mask. Let
+        // terrain reach the last shell, keeping the sky and actor limits unchanged.
+        float terrainEnd = RoadLight.enabled(shaders, false, zeroClearRange, strength)
+                ? limitedEnd + RoadLight.NORMAL_REACH : limitedEnd;
         fog.environmentalStart = blendTowardLimit(fog.environmentalStart, limitedStart);
-        fog.environmentalEnd = blendTowardLimit(fog.environmentalEnd, limitedEnd);
+        fog.environmentalEnd = blendTowardLimit(fog.environmentalEnd, terrainEnd);
         fog.renderDistanceStart = blendTowardLimit(fog.renderDistanceStart, limitedStart);
-        fog.renderDistanceEnd = blendTowardLimit(fog.renderDistanceEnd, limitedEnd);
+        fog.renderDistanceEnd = blendTowardLimit(fog.renderDistanceEnd, terrainEnd);
     }
 
     static void tick(Minecraft client) {

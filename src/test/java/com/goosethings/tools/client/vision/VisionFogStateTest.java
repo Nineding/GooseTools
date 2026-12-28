@@ -98,6 +98,31 @@ class VisionFogStateTest {
     }
 
     @Test
+    void shadersAllowOnlyTerrainFogToReachTheLastRoadLayer() {
+        VisionFogState.apply(true, 12, 16, false);
+        for (int i = 0; i < 20; i++) {
+            VisionFogState.tick(null);
+        }
+        FogData fog = new FogData();
+        fog.color = new Vector4f(1, 1, 1, 1);
+        fog.skyEnd = fog.cloudEnd = 200;
+        fog.environmentalStart = fog.renderDistanceStart = 100;
+        fog.environmentalEnd = fog.renderDistanceEnd = 150;
+        VisionFogState.applyTo(fog, null, true);
+        assertEquals(12, fog.environmentalStart);
+        assertEquals(12, fog.renderDistanceStart);
+        assertEquals(19, fog.environmentalEnd);
+        assertEquals(19, fog.renderDistanceEnd);
+        assertEquals(16, fog.skyEnd);
+        assertEquals(16, fog.cloudEnd);
+
+        VisionFogState.apply(true, 0, 4, false);
+        VisionFogState.applyTo(fog, null, true);
+        assertEquals(4, fog.environmentalEnd);
+        assertEquals(4, fog.renderDistanceEnd);
+    }
+
+    @Test
     void sphericalLimitedVisionSetsAllFogParameters() {
         VisionFogState.apply(true, 12.0F, 16.0F, false);
         for (int i = 0; i < 30; i++) {

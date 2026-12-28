@@ -20,6 +20,7 @@ final class ShaderVisionMask {
     private static final int LATITUDE_SEGMENTS = 16;
     private static final int LONGITUDE_SEGMENTS = 64;
     private static final int CYLINDER_SEGMENTS = 96;
+    private static final float[] ROAD_HEIGHTS = {RoadLight.BOTTOM, RoadLight.FLOOR, RoadLight.WALL, 0.0F};
     private static final int FULL_BRIGHT_LIGHT = 0x00F000F0;
     private static final Identifier OPAQUE_MASK_TEXTURE = Identifier.withDefaultNamespace(
             "textures/block/white_concrete.png");
@@ -62,15 +63,17 @@ final class ShaderVisionMask {
         }
         // The horizontal-cylinder blackout must use geometry on both vanilla and Iris;
         // ordinary spherical limited vision only needs this fallback when Iris is active.
-        if (!birdwatcherLimited && !parameters.horizontalCylinder()
-                && !IrisShaderCompat.shouldRenderVisionMask()) {
+        boolean shaders = !birdwatcherLimited && IrisShaderCompat.shouldRenderVisionMask();
+        if (!birdwatcherLimited && !parameters.horizontalCylinder() && !shaders) {
             activationLogged = false;
             return;
         }
 
+        RoadLight road = RoadLight.forView(shaders, birdwatcherLimited, VisionFogState.zeroClearRange(),
+                parameters, camera.yRot());
         var renderer = (net.minecraft.client.renderer.SubmitNodeCollector.CustomGeometryRenderer)
                 (poseState, consumer) -> writeMaskGeometry(
-                        consumer, poseState.pose(), client, camera, parameters, birdwatcherLimited);
+                        consumer, poseState.pose(), client, camera, parameters, birdwatcherLimited, road);
 
         // Fabric exposes the collector interface, while vanilla's concrete storage owns the
         // after-terrain phase. Use that phase explicitly so translucent terrain cannot be drawn
@@ -94,19 +97,29 @@ final class ShaderVisionMask {
             Minecraft client,
             Camera camera,
             VisionFogState.MaskParameters parameters,
-            boolean birdwatcherLimited) {
+            boolean birdwatcherLimited,
+            RoadLight road) {
         if (birdwatcherLimited) {
             addBirdwatcherMask(consumer, pose, client, camera);
         } else {
-            for (int layer = MASK_LAYERS; layer >= 1; layer--) {
-                float radius = RadialFogMaskMath.layerRadius(
-                        parameters.clearRadius(), parameters.fullFogRadius(), layer, MASK_LAYERS);
-                int alpha = Math.clamp(Math.round(RadialFogMaskMath.layerAlpha(
-                        parameters.strength(), layer, MASK_LAYERS) * 255.0F), 0, 255);
+            // Draw far to near. Only the original opaque edge admits light. The extra
+            // shells attenuate it and close the view again at a finite distance.
+            int extra = road == null ? 0 : RoadLight.FADE_LAYERS;
+            for (int layer = MASK_LAYERS + extra; layer >= 1; layer--) {
+                boolean beyond = layer > MASK_LAYERS;
+                int index = beyond ? layer - MASK_LAYERS : layer;
+                int count = beyond ? extra : MASK_LAYERS;
+                float radius = beyond
+                        ? parameters.fullFogRadius() + road.reach() * index / count
+                        : RadialFogMaskMath.layerRadius(
+                                parameters.clearRadius(), parameters.fullFogRadius(), index, count);
+                int alpha = Math.round(RadialFogMaskMath.layerAlpha(
+                        parameters.strength(), index, count) * 255.0F);
+                RoadLight edge = layer == MASK_LAYERS ? road : null;
                 if (alpha > 0 && parameters.horizontalCylinder()) {
-                    addCylinder(consumer, pose, client, camera, radius, alpha);
+                    addCylinder(consumer, pose, client, camera, radius, alpha, edge);
                 } else if (alpha > 0) {
-                    addSphere(consumer, pose, radius, alpha);
+                    addSphere(consumer, pose, radius, alpha, edge, beyond);
                 }
             }
             if (parameters.horizontalCylinder()) {
@@ -132,7 +145,7 @@ final class ShaderVisionMask {
                     farStart, farEnd, layer, MASK_LAYERS);
             int alpha = Math.clamp(Math.round(RadialFogMaskMath.layerAlpha(
                     1.0F, layer, MASK_LAYERS) * 255.0F), 0, 255);
-            addCylinder(consumer, pose, client, camera, radius, alpha);
+            addCylinder(consumer, pose, client, camera, radius, alpha, null);
         }
         addCylinderCaps(consumer, pose, client, camera, farEnd, 255);
 
@@ -152,7 +165,8 @@ final class ShaderVisionMask {
             Minecraft client,
             Camera camera,
             float radius,
-            int alpha) {
+            int alpha,
+            RoadLight edge) {
         double cameraX = camera.position().x();
         double cameraY = camera.position().y();
         double cameraZ = camera.position().z();
@@ -171,9 +185,25 @@ final class ShaderVisionMask {
             float x1 = centerX + (float) (Math.cos(angle1) * radius);
             float z1 = centerZ + (float) (Math.sin(angle1) * radius);
 
-            // The side wall carries the radial fade; caps are added once at the opaque edge.
-            addCylinderVertex(consumer, pose, x0, bottomY, z0, alpha);
-            addCylinderVertex(consumer, pose, x1, bottomY, z1, alpha);
+            // Split only the edge at road height. Interpolating between the world
+            // limits would otherwise make the entire vertical column translucent.
+            float low = bottomY;
+            int a0 = alpha, a1 = alpha;
+            if (edge != null) {
+                for (float high : ROAD_HEIGHTS) {
+                    int b0 = edge.edgeAlpha(angle0, high, MASK_LAYERS);
+                    int b1 = edge.edgeAlpha(angle1, high, MASK_LAYERS);
+                    addCylinderVertex(consumer, pose, x0, low, z0, a0);
+                    addCylinderVertex(consumer, pose, x1, low, z1, a1);
+                    addCylinderVertex(consumer, pose, x1, high, z1, b1);
+                    addCylinderVertex(consumer, pose, x0, high, z0, b0);
+                    low = high;
+                    a0 = b0;
+                    a1 = b1;
+                }
+            }
+            addCylinderVertex(consumer, pose, x0, low, z0, a0);
+            addCylinderVertex(consumer, pose, x1, low, z1, a1);
             addCylinderVertex(consumer, pose, x1, topY, z1, alpha);
             addCylinderVertex(consumer, pose, x0, topY, z0, alpha);
         }
@@ -239,20 +269,39 @@ final class ShaderVisionMask {
         }
     }
 
-    private static void addSphere(VertexConsumer consumer, Matrix4fc pose, float radius, int alpha) {
-        for (int latitude = 0; latitude < LATITUDE_SEGMENTS; latitude++) {
+    private static void addSphere(VertexConsumer consumer, Matrix4fc pose, float radius,
+            int alpha, RoadLight edge, boolean beyond) {
+        // No light is admitted above the equator, so the outer fade needs only its lower half.
+        int limit = beyond ? LATITUDE_SEGMENTS / 2 : LATITUDE_SEGMENTS;
+        for (int latitude = 0; latitude < limit; latitude++) {
             double latitude0 = -Math.PI * 0.5D + Math.PI * latitude / LATITUDE_SEGMENTS;
             double latitude1 = -Math.PI * 0.5D + Math.PI * (latitude + 1) / LATITUDE_SEGMENTS;
-            for (int longitude = 0; longitude < LONGITUDE_SEGMENTS; longitude++) {
-                double longitude0 = Math.PI * 2.0D * longitude / LONGITUDE_SEGMENTS;
-                double longitude1 = Math.PI * 2.0D * (longitude + 1) / LONGITUDE_SEGMENTS;
-
-                // Inward winding keeps the camera-facing side visible with vanilla culling.
-                addVertex(consumer, pose, radius, latitude0, longitude0, alpha);
-                addVertex(consumer, pose, radius, latitude0, longitude1, alpha);
-                addVertex(consumer, pose, radius, latitude1, longitude1, alpha);
-                addVertex(consumer, pose, radius, latitude1, longitude0, alpha);
+            if (edge != null && latitude0 < 0) {
+                // Preserve the original mesh. Insert road-height rings even at long
+                // view distances where one regular latitude spans several blocks.
+                for (float height : ROAD_HEIGHTS) {
+                    if (height > Math.sin(latitude0) * radius && height < Math.sin(latitude1) * radius) {
+                        double split = Math.asin(height / radius);
+                        addSphereBand(consumer, pose, radius, latitude0, split, alpha, edge);
+                        latitude0 = split;
+                    }
+                }
             }
+            addSphereBand(consumer, pose, radius, latitude0, latitude1, alpha, edge);
+        }
+    }
+
+    private static void addSphereBand(VertexConsumer consumer, Matrix4fc pose, float radius,
+            double latitude0, double latitude1, int alpha, RoadLight edge) {
+        for (int longitude = 0; longitude < LONGITUDE_SEGMENTS; longitude++) {
+            double longitude0 = Math.PI * 2.0D * longitude / LONGITUDE_SEGMENTS;
+            double longitude1 = Math.PI * 2.0D * (longitude + 1) / LONGITUDE_SEGMENTS;
+
+            // Inward winding keeps the camera-facing side visible with vanilla culling.
+            addVertex(consumer, pose, radius, latitude0, longitude0, alpha, edge);
+            addVertex(consumer, pose, radius, latitude0, longitude1, alpha, edge);
+            addVertex(consumer, pose, radius, latitude1, longitude1, alpha, edge);
+            addVertex(consumer, pose, radius, latitude1, longitude0, alpha, edge);
         }
     }
 
@@ -305,13 +354,14 @@ final class ShaderVisionMask {
             float radius,
             double latitude,
             double longitude,
-            int alpha) {
+            int alpha,
+            RoadLight edge) {
         double horizontal = Math.cos(latitude) * radius;
         float x = (float) (horizontal * Math.cos(longitude));
         float y = (float) (Math.sin(latitude) * radius);
         float z = (float) (horizontal * Math.sin(longitude));
         consumer.addVertex(pose, x, y, z)
-                .setColor(0, 0, 0, alpha)
+                .setColor(0, 0, 0, edge == null ? alpha : edge.edgeAlpha(longitude, y, MASK_LAYERS))
                 .setUv(0.5F, 0.5F)
                 .setLight(FULL_BRIGHT_LIGHT);
     }
