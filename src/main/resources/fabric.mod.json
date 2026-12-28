@@ -18,7 +18,11 @@
       "com.goosethings.tools.GooseTools"
     ],
     "client": [
-      "com.goosethings.tools.client.GooseToolsClient"
+      "com.goosethings.tools.client.GooseToolsClient",
+      "network.goose.manhunt.catalog.CatalogClient"
+    ],
+    "jei_mod_plugin": [
+      "network.goose.manhunt.catalog.Catalog"
     ]
   },
   "mixins": [
@@ -73,6 +77,10 @@
     {
       "config": "goosetools.outfit.client.mixins.json",
       "environment": "client"
+    },
+    {
+      "config": "goosetools.catalog.mixins.json",
+      "environment": "client"
     }
   ],
   "depends": {
@@ -82,5 +90,12 @@
     "fabric-api": ">=0.170.1+26.4.1",
     "xaerominimap": ">=26.6.4",
     "xaeroworldmap": ">=1.47.5"
+  },
+  "suggests": {
+    "jei": ">=32.5.0.18 <33",
+    "jade": ">=26.4.3 <26.5"
+  },
+  "breaks": {
+    "goose_manhunt_catalog": "*"
   }
 }
