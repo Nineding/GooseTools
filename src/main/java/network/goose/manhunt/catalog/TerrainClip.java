@@ -8,14 +8,14 @@ public final class TerrainClip {
     private static Rect active;
 
     public static void clear(com.mojang.blaze3d.pipeline.RenderTarget target,org.joml.Vector4fc color){
-        if(BattleMap.current!=null)
+        if(BattleMap.view()!=null)
             com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder()
                 .clearColorTexture(target.getColorTexture(),color);
     }
 
     public static void begin(int width,int height,double centerX,double centerY,double pixels){
         active=null;
-        var v=BattleMap.current;
+        var v=BattleMap.view();
         if(v==null||!(pixels>0))return;
         double half=pixels*(v.dimension()==2?80d:v.size()/2d);
         // centerY is measured from the bottom of the unrotated terrain target.

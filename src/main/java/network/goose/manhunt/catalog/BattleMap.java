@@ -36,6 +36,8 @@ public final class BattleMap {
     static final int N=80,RES=320;
     static final Identifier IMAGE=Identifier.parse("goosemanhunt:battle_survey");
     static volatile View current;
+    // A map can arrive before the first catalog. Keep it buffered until the backend is identified.
+    static View view(){return CatalogClient.manhunt()?current:null;}
     record View(int size,byte[] tiles,int dimension,float radius,boolean spectator,Map<UUID,Pin> team,float x,float z,float goalX,float goalZ,float goalRadius){}
     private static MapTexture texture;
     private static byte[] source;
@@ -78,7 +80,7 @@ public final class BattleMap {
         }catch(IOException ignored){}
     }
     public static boolean visible(UUID id){
-        var v=current;
+        var v=view();
         if(v==null||v.team.containsKey(id))return true;
         var self=Minecraft.getInstance().player;
         return self!=null&&id.equals(self.getUUID());
@@ -120,7 +122,7 @@ public final class BattleMap {
         if(dirty)texture.upload();
     }
     public static void mini(GuiGraphicsExtractor g,int x,int y,int size,double zoom,double angle,boolean circle,double screenScale){
-        var v=current;
+        var v=view();
         if(v==null||Minecraft.getInstance().player==null)return;
         var mc=Minecraft.getInstance();
         var camera=mc.gameRenderer.mainCamera().position();
@@ -134,7 +136,7 @@ public final class BattleMap {
         }
     }
     public static void large(GuiGraphicsExtractor g,double x,double z,double scale,double screenScale){
-        var v=current;var mc=Minecraft.getInstance();
+        var v=view();var mc=Minecraft.getInstance();
         if(v==null||mc.player==null||!(scale>0)||!(screenScale>0))return;
         double pixels=scale/screenScale;
         g.nextStratum();

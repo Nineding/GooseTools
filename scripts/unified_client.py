@@ -29,6 +29,12 @@ def build(directory):
             raise ValueError("Unexpected GooseTools build")
         jar.getinfo("goosemanhunt-catalog.tsv")
         jar.getinfo("network/goose/manhunt/catalog/Catalog.class")
+        jar.getinfo("network/goose/manhunt/catalog/Veteran.class")
+        mixins = json.loads(jar.read("goosetools.catalog.mixins.json"))["client"]
+        for name in ("VeteranUseMixin", "VeteranPlayerMixin", "VeteranFluidMixin"):
+            if name not in mixins:
+                raise ValueError(f"Missing movement hook {name}")
+            jar.getinfo(f"network/goose/manhunt/catalog/mixin/{name}.class")
 
     files = {"goosetools": runtime}
     for path in sorted(directory.glob("*.jar")):

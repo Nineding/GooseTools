@@ -4,6 +4,9 @@
   "plugin": "network.goose.manhunt.catalog.CatalogMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "VeteranUseMixin",
+    "VeteranPlayerMixin",
+    "VeteranFluidMixin",
     "JeiSubtypeMixin",
     "ModelMixin",
     "ArmorMixin",

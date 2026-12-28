@@ -24,7 +24,7 @@ public final class Specials {
         } catch(IOException e){throw new UncheckedIOException(e);}
     }
     private static Spec find(ItemStack stack){
-        if(stack.isEmpty())return null;
+        if(!CatalogClient.manhunt() || stack.isEmpty())return null;
         var model=stack.get(DataComponents.CUSTOM_MODEL_DATA);
         Spec spec=model==null?null:BY_ID.get(model.getString(0));
         if(spec==null){
