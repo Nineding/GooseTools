@@ -1,0 +1,1 @@
+{"gui_light":"front","textures":{"particle":"#plate","plate":"goosemanhunt:item/hex/prism"},"elements":[{"from":[0,0,0],"to":[16,16,0.1],"faces":{"south":{"uv":[0,0,16,16],"texture":"#plate"}}}]}
