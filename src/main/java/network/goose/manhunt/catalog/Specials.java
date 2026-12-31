@@ -47,6 +47,10 @@ public final class Specials {
         var spec=find(stack);return spec==null?null:spec.id();
     }
     public static Identifier model(ItemStack stack){
+        if(CatalogClient.manhunt()&&!stack.isEmpty()){
+            var hex=TalentModels.get(stack);
+            if(hex!=null)return hex;
+        }
         var spec=find(stack);return spec!=null&&spec.illustrated()&&!spec.title().endsWith("之书")?spec.id():null;
     }
     private Specials(){}
