@@ -32,6 +32,23 @@ public final class Catalog implements IModPlugin {
     private static Catalog active;
     private static Set<String> allowed=Set.of();
     private IJeiRuntime runtime;
+    private static String descriptions="-";
+    private static List<ItemStack> talents=List.of();
+    private List<ItemStack> displayed=List.of();
+
+    static void talents(String data){
+        if(descriptions.equals(data))return;
+        descriptions=data;
+        talents=TalentModels.previews(data);
+        if(active!=null)active.updateTalents();
+    }
+    private void updateTalents(){
+        if(displayed==talents)return;
+        var items=runtime.getIngredientManager();
+        if(!displayed.isEmpty())items.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,displayed);
+        if(!talents.isEmpty())items.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK,talents);
+        displayed=talents;
+    }
     private final Map<String,RecipeHolder<CraftingRecipe>> recipes=new LinkedHashMap<>();
     private final Map<String,ItemStack> previews=new LinkedHashMap<>();
     private final Set<String> hidden=new HashSet<>(),shown=new HashSet<>();
@@ -42,12 +59,14 @@ public final class Catalog implements IModPlugin {
         if(active!=null)active.applyFilter();
     }
     static void disconnect(){
+        talents("-");
         allowed=Set.of();
         if(active!=null)active.applyFilter();
     }
     @Override public void onRuntimeUnavailable(){
         if(active==this)active=null;
         runtime=null;
+        displayed=List.of();
         upgrades.clear();smithingVisible=null;
         recipes.clear();previews.clear();hidden.clear();shown.clear();
     }
@@ -72,6 +91,7 @@ public final class Catalog implements IModPlugin {
         if(!upgrades.isEmpty())runtime.getRecipeManager().addRecipes(UpgradeCategory.TYPE,upgrades);
         active=this;
         applyFilter();
+        updateTalents();
         System.out.println("[GooseManhunt] JEI recipes="+recipes.size()+" previews="+previews.size()+" smithing="+upgrades.size());
     }
     private void applyFilter(){

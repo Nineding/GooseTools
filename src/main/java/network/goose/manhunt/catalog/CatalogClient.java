@@ -56,6 +56,7 @@ public final class CatalogClient implements ClientModInitializer {
         jei = FabricLoader.getInstance().isModLoaded("jei");
         var registry = PayloadTypeRegistry.clientboundPlay();
         registry.register(Snapshot.TYPE, Snapshot.CODEC);
+        if(jei)registry.register(TalentSnapshot.TYPE,TalentSnapshot.CODEC);
         registry.register(BattleMap.Packet.TYPE, BattleMap.Packet.CODEC);
         registry.register(BattleMap.Moving.TYPE, BattleMap.Moving.CODEC);
         registry.register(SurfaceSheet.Packet.TYPE, SurfaceSheet.Packet.CODEC);
@@ -72,6 +73,9 @@ public final class CatalogClient implements ClientModInitializer {
                 if (!current(handler, context) || packet.data() == null) return;
                 transition(backend.catalog());
                 if (jei && manhunt()) Catalog.receive(packet.data());
+            });
+            if(jei)ClientPlayNetworking.registerReceiver(TalentSnapshot.TYPE,(packet,context)->{
+                if(current(handler,context)&&manhunt())Catalog.talents(packet.data());
             });
             // Terrain and talent updates can precede the first catalog on reconnect.
             ClientPlayNetworking.registerReceiver(Veteran.State.TYPE, (packet, context) -> {
