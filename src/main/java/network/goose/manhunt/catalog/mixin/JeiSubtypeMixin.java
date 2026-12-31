@@ -15,12 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class JeiSubtypeMixin {
     @Inject(method="getSubtypeData(Lmezz/jei/api/ingredients/IIngredientTypeWithSubtypes;Ljava/lang/Object;Lmezz/jei/api/ingredients/subtypes/UidContext;)Ljava/lang/Object;",at=@At("HEAD"),cancellable=true)
     private void gooseCatalogRaw(IIngredientTypeWithSubtypes<?,?> type,Object value,UidContext context,CallbackInfoReturnable<Object> cir){
-        var id=Specials.id(value);
+        var id=Specials.subtype(value);
         if(id!=null)cir.setReturnValue(id);
     }
     @Inject(method="getSubtypeData(Lmezz/jei/api/ingredients/IIngredientTypeWithSubtypes;Lmezz/jei/api/ingredients/ITypedIngredient;Lmezz/jei/api/ingredients/subtypes/UidContext;)Ljava/lang/Object;",at=@At("HEAD"),cancellable=true)
     private void gooseCatalogTyped(IIngredientTypeWithSubtypes<?,?> type,ITypedIngredient<?> value,UidContext context,CallbackInfoReturnable<Object> cir){
-        var id=Specials.id(value.getIngredient());
+        var id=Specials.subtype(value.getIngredient());
         if(id!=null)cir.setReturnValue(id);
     }
     @Inject(method="hasSubtypes",at=@At("HEAD"),cancellable=true)

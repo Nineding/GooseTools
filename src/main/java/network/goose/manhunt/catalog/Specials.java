@@ -44,7 +44,17 @@ public final class Specials {
     }
     public static Identifier id(Object value){
         if(!(value instanceof ItemStack stack))return null;
+        // JEI removes these virtual entries after the backend changes. Keep their IDs stable on teardown.
+        var talent=TalentModels.previewId(stack);
+        if(talent!=null)return talent;
         var spec=find(stack);return spec==null?null:spec.id();
+    }
+    // JEI reuses hidden entries with an equal subtype, including their original tooltip.
+    public static Object subtype(Object value){
+        var id=id(value);
+        if(id!=null&&value instanceof ItemStack stack&&TalentModels.previewId(stack)!=null)
+            return List.of(id,stack.getOrDefault(DataComponents.LORE,net.minecraft.world.item.component.ItemLore.EMPTY));
+        return id;
     }
     public static Identifier model(ItemStack stack){
         if(CatalogClient.manhunt()&&!stack.isEmpty()){
