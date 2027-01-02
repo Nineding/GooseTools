@@ -44,7 +44,7 @@ public final class Specials {
     }
     static final String ANCIENT="goosemanhunt:royale/ancient_compass";
     static final String RELIC="goosemanhunt:royale/hex_";
-    private static final Map<String,String> RELICS=Map.of("53","fate","204","blank","122","reaper");
+    private static final Map<String,String> RELICS=Map.of("53","fate","204","blank","122","reaper","116","flash");
     private static Identifier relic(ItemStack stack){
         var data=stack.get(DataComponents.CUSTOM_MODEL_DATA);
         var key=data==null?null:data.getString(0);
@@ -55,6 +55,7 @@ public final class Specials {
         var item=switch(code){
             case "53"->net.minecraft.world.item.Items.NETHERITE_SPEAR;
             case "122"->net.minecraft.world.item.Items.NETHERITE_SWORD;
+            case "116"->net.minecraft.world.item.Items.COMPASS;
             default->net.minecraft.world.item.Items.ECHO_SHARD;
         };
         return stack.is(item)?Identifier.parse(key):null;
@@ -82,7 +83,9 @@ public final class Specials {
             if(id!=null&&id.toString().equals(ANCIENT))return Identifier.parse("goosemanhunt:relic/ancient_compass");
             if(id!=null)return Identifier.parse("goosemanhunt:relic/"+RELICS.get(id.toString().substring(RELIC.length())));
         }
-        var spec=find(stack);return spec!=null&&spec.illustrated()&&!spec.title().endsWith("之书")?spec.id():null;
+        var spec=find(stack);
+        if(spec!=null&&spec.id().toString().equals(PREFIX+"hammer"))return Identifier.parse("goosemanhunt:relic/hammer");
+        return spec!=null&&spec.illustrated()&&!spec.title().endsWith("之书")?spec.id():null;
     }
     private Specials(){}
 }
