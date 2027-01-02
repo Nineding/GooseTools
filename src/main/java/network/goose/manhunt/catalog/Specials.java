@@ -42,11 +42,13 @@ public final class Specials {
         var spec=find(stack);
         return spec==null||spec.upgrade().equals("minecraft:")?null:spec.upgrade();
     }
+    static final String ANCIENT="goosemanhunt:royale/ancient_compass";
     static final String RELIC="goosemanhunt:royale/hex_";
     private static final Map<String,String> RELICS=Map.of("53","fate","204","blank","122","reaper");
     private static Identifier relic(ItemStack stack){
         var data=stack.get(DataComponents.CUSTOM_MODEL_DATA);
         var key=data==null?null:data.getString(0);
+        if(ANCIENT.equals(key)&&stack.is(net.minecraft.world.item.Items.COMPASS))return Identifier.parse(ANCIENT);
         if(key==null||!key.startsWith(RELIC))return null;
         String code=key.substring(RELIC.length());
         if(!RELICS.containsKey(code))return null;
@@ -77,6 +79,7 @@ public final class Specials {
             var hex=TalentModels.get(stack);
             if(hex!=null)return hex;
             var id=relic(stack);
+            if(id!=null&&id.toString().equals(ANCIENT))return Identifier.parse("goosemanhunt:relic/ancient_compass");
             if(id!=null)return Identifier.parse("goosemanhunt:relic/"+RELICS.get(id.toString().substring(RELIC.length())));
         }
         var spec=find(stack);return spec!=null&&spec.illustrated()&&!spec.title().endsWith("之书")?spec.id():null;

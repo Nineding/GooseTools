@@ -17,6 +17,7 @@
     "VeteranPlayerMixin",
     "VeteranFluidMixin",
     "JeiSubtypeMixin",
+    "JeiScytheMixin",
     "ModelMixin",
     "PlayerHeadMixin",
     "ArmorMixin",
