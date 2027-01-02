@@ -50,7 +50,7 @@ lucky	shears	幸运剪刀	低于 5 心合成，剪树叶有 20% 概率掉落苹�
 deep	fishing_rod	深渊钓竿	低于 5 心合成，低血量钓金，高血量可能钓到怪物	1	
 swan	diamond_sword	天鹅挽歌	低血孤军合成 · 生命越低伤害越高	1	
 treasure	map	黄金国藏宝图	低血孤军合成 · 右键查看远方补给，到达后领取	1	
-thunder	diamond_axe	雷神之斧	命中触发雷击，冷却 8 秒	1	
+thunder	diamond_axe	雷神之斧	命中雷击额外造成 10 点伤害，冷却 8 秒	1	
 king	diamond_sword	王者之剑	命中释放无地形破坏的爆炸，冷却 10 秒	1	
 wind	iron_sword	安都瑞尔之剑	手持获得速度 I 与抗性 I	1	
 scythe	diamond_hoe	死神镰刀	附加目标当前生命 20% 伤害，恢复一半，冷却 8 秒	1	
@@ -125,7 +125,7 @@ royale/lucky	shears	幸运剪刀	剪天然树叶有 40% 概率掉苹果，另有
 royale/deep	fishing_rod	深渊钓竿	饵钓 III · 海之眷顾 III|50% 钓到 4 金锭，10% 钓到金苹果	1	
 royale/swan	diamond_sword	天鹅挽歌	低于半血可合成 · 锋利 IV · 耐久 III|按已损生命比例增伤，最高 65%	1	netherite_sword
 royale/treasure	map	黄金国藏宝图	低于半血且队内仅剩自己时可合成|右键查看远方补给，到达后领取	1	
-royale/thunder	diamond_axe	雷神之斧	命中触发雷击，冷却 8 秒	1	netherite_axe
+royale/thunder	diamond_axe	雷神之斧	命中雷击额外造成 10 点伤害，冷却 8 秒	1	netherite_axe
 royale/king	diamond_sword	王者之剑	命中释放无地形破坏的爆炸，冷却 10 秒	1	netherite_sword
 royale/scythe	diamond_hoe	死神镰刀	附加目标当前生命 20% 伤害，恢复一半，冷却 8 秒	1	netherite_hoe
 royale/bloodlust	diamond_sword	嗜血之剑	有效击杀时锋利升级，最高 V	1	netherite_sword
@@ -138,3 +138,4 @@ royale/warlock	diamond_leggings	术士护腿	按已损生命比例减伤，最�
 royale/miner	diamond_pickaxe	矿工祝福	每挖 10 个天然矿石提高效率和锋利，并恢复生命	1	netherite_pickaxe
 student_axe	diamond_axe	学徒战斧	锋利 I → V · 每 5 分钟成长	1	netherite_axe
 blast_pack	tnt	矿用炸药	TNT ×12 ＋ 打火石 ×1	0	
+hammer	mace	雷神之锤	右键抛出 · 每飞 2 格增加 1 点伤害，直击 6～24 点|命中时 9×9 范围雷击敌人 8 点 · 冷却 12 秒|飞行时潜行左键传送并收回 · 落地自动返回	0	

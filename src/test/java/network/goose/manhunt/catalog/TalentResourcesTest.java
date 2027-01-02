@@ -68,7 +68,7 @@ final class TalentResourcesTest {
             assertTrue(read(ASSETS+"models/item/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));
             assertNotNull(getClass().getResource(ASSETS+"textures/item/relic/"+name+".png"));
         }
-        for(String name:List.of("reaper","blank","fate")){
+        for(String name:List.of("reaper","blank","fate","flash","hammer")){
             assertTrue(read(ASSETS+"items/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));
             assertTrue(read(ASSETS+"models/item/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));
             assertNotNull(getClass().getResource(ASSETS+"textures/item/relic/"+name+".png"));
