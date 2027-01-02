@@ -54,7 +54,7 @@ final class TalentResourcesTest {
                 verifyLayer(layer,row);
             }
         }
-        assertEquals(154,ids.size());
+        assertEquals(155,ids.size());
         var dial=JsonParser.parseString(read(ASSETS+"items/relic/ancient_compass.json")).getAsJsonObject().getAsJsonObject("model");
         assertEquals("minecraft:compass",dial.get("property").getAsString());
         assertEquals("lodestone",dial.get("target").getAsString());
@@ -73,7 +73,12 @@ final class TalentResourcesTest {
             assertTrue(read(ASSETS+"models/item/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));
             assertNotNull(getClass().getResource(ASSETS+"textures/item/relic/"+name+".png"));
         }
-        for(String id:List.of("187","188")){
+        var hammer=JsonParser.parseString(read(ASSETS+"models/item/relic/hammer.json")).getAsJsonObject();
+        assertEquals(93,hammer.getAsJsonArray("elements").size());
+        assertEquals("goosemanhunt:item/relic/hammer",hammer.getAsJsonObject("textures").get("0").getAsString());
+        assertTrue(hammer.getAsJsonObject("display").has("firstperson_righthand"));
+        assertTrue(read("/goosemanhunt-hex.tsv").contains("189\t止损\t黄金"));
+        for(String id:List.of("187","188","189")){
             assertTrue(read(ASSETS+"items/hex/"+id+".json").contains("goosemanhunt:item/hex/"+id));
         }
     }
