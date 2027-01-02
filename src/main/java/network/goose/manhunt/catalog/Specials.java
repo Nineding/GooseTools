@@ -42,11 +42,27 @@ public final class Specials {
         var spec=find(stack);
         return spec==null||spec.upgrade().equals("minecraft:")?null:spec.upgrade();
     }
+    static final String RELIC="goosemanhunt:royale/hex_";
+    private static final Map<String,String> RELICS=Map.of("53","fate","204","blank","122","reaper");
+    private static Identifier relic(ItemStack stack){
+        var data=stack.get(DataComponents.CUSTOM_MODEL_DATA);
+        var key=data==null?null:data.getString(0);
+        if(key==null||!key.startsWith(RELIC))return null;
+        String code=key.substring(RELIC.length());
+        if(!RELICS.containsKey(code))return null;
+        var item=switch(code){
+            case "53"->net.minecraft.world.item.Items.NETHERITE_SPEAR;
+            case "122"->net.minecraft.world.item.Items.NETHERITE_SWORD;
+            default->net.minecraft.world.item.Items.ECHO_SHARD;
+        };
+        return stack.is(item)?Identifier.parse(key):null;
+    }
     public static Identifier id(Object value){
         if(!(value instanceof ItemStack stack))return null;
         // JEI removes these virtual entries after the backend changes. Keep their IDs stable on teardown.
         var talent=TalentModels.previewId(stack);
         if(talent!=null)return talent;
+        var relic=relic(stack);if(relic!=null)return relic;
         var spec=find(stack);return spec==null?null:spec.id();
     }
     // JEI reuses hidden entries with an equal subtype, including their original tooltip.
@@ -60,6 +76,8 @@ public final class Specials {
         if(CatalogClient.manhunt()&&!stack.isEmpty()){
             var hex=TalentModels.get(stack);
             if(hex!=null)return hex;
+            var id=relic(stack);
+            if(id!=null)return Identifier.parse("goosemanhunt:relic/"+RELICS.get(id.toString().substring(RELIC.length())));
         }
         var spec=find(stack);return spec!=null&&spec.illustrated()&&!spec.title().endsWith("之书")?spec.id():null;
     }

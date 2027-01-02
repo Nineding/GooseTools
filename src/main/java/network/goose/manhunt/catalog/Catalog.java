@@ -78,7 +78,7 @@ public final class Catalog implements IModPlugin {
             String key=id.toString();
             if(!key.startsWith("goosemanhunt:"))return;
             recipes.put(key,holder);
-            if(!key.startsWith(Specials.PREFIX))return;
+            if(!key.startsWith(Specials.PREFIX)&&!key.startsWith(Specials.RELIC))return;
             var recipe=holder.value();
             if(!(recipe instanceof ShapedRecipe||recipe instanceof ShapelessRecipe))return;
             var out=recipe.assemble(CraftingInput.EMPTY);
