@@ -55,6 +55,19 @@ final class TalentResourcesTest {
             }
         }
         assertEquals(154,ids.size());
+        var dial=JsonParser.parseString(read(ASSETS+"items/relic/ancient_compass.json")).getAsJsonObject().getAsJsonObject("model");
+        assertEquals("minecraft:compass",dial.get("property").getAsString());
+        assertEquals("lodestone",dial.get("target").getAsString());
+        var frames=dial.getAsJsonArray("entries");
+        assertEquals(33,frames.size());
+        for(int i=0;i<=32;i++){
+            String name="ancient_%02d".formatted(i%32);
+            var slot=frames.get(i).getAsJsonObject();
+            assertEquals(Math.max(0,i-0.5),slot.get("threshold").getAsDouble());
+            assertEquals("goosemanhunt:item/relic/"+name,slot.getAsJsonObject("model").get("model").getAsString());
+            assertTrue(read(ASSETS+"models/item/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));
+            assertNotNull(getClass().getResource(ASSETS+"textures/item/relic/"+name+".png"));
+        }
         for(String name:List.of("reaper","blank","fate")){
             assertTrue(read(ASSETS+"items/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));
             assertTrue(read(ASSETS+"models/item/relic/"+name+".json").contains("goosemanhunt:item/relic/"+name));

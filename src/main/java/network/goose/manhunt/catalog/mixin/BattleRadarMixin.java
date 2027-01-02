@@ -4,7 +4,6 @@ import network.goose.manhunt.catalog.BattleMap;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
-import net.minecraft.world.entity.LivingEntity;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -16,8 +15,7 @@ abstract class BattleRadarMixin {
     private void gooseFilter(Entity entity,CallbackInfoReturnable<Boolean> ci){
         if(entity instanceof Player p){
             if(!BattleMap.visible(p.getUUID()))ci.setReturnValue(false);
-        }else if(entity instanceof LivingEntity
-                &&"goosemanhunt".equals(entity.level().dimension().identifier().getNamespace())){
+        }else if("goosemanhunt".equals(entity.level().dimension().identifier().getNamespace())){
             ci.setReturnValue(false);
         }
     }
