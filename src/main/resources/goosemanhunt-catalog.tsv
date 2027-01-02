@@ -138,4 +138,4 @@ royale/warlock	diamond_leggings	术士护腿	按已损生命比例减伤，最�
 royale/miner	diamond_pickaxe	矿工祝福	每挖 10 个天然矿石提高效率和锋利，并恢复生命	1	netherite_pickaxe
 student_axe	diamond_axe	学徒战斧	锋利 I → V · 每 5 分钟成长	1	netherite_axe
 blast_pack	tnt	矿用炸药	TNT ×12 ＋ 打火石 ×1	0	
-hammer	mace	雷神之锤	右键抛出 · 每飞 2 格增加 1 点伤害，直击 6～24 点|命中时 9×9 范围雷击敌人 8 点 · 冷却 12 秒|飞行时潜行左键传送并收回 · 落地自动返回	0	
+hammer	mace	雷神之锤	近战可下落重击 · 右键投掷，冷却 12 秒|直击 12～48 点，每飞 1 格增加 1 点|击中目标或方块时，9×9 范围雷击敌人 8 点，无视护甲|飞行时潜行左键传送并收回 · 落地自动返回	0	
