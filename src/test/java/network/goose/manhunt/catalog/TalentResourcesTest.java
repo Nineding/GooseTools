@@ -54,6 +54,9 @@ final class TalentResourcesTest {
                 verifyLayer(layer,row);
             }
         }
-        assertEquals(153,ids.size());
+        assertEquals(155,ids.size());
+        for(String id:List.of("187","188")){
+            assertTrue(read(ASSETS+"items/hex/"+id+".json").contains("goosemanhunt:item/hex/"+id));
+        }
     }
 }
