@@ -60,7 +60,7 @@ public final class BattleMap {
             }else if(kind==2&&old!=null){size=old.size;tiles=old.tiles;}
             else return;
             int dim=in.readUnsignedByte();float radius=in.readFloat();boolean spectator=in.readBoolean();
-            if(dim>2||!(radius>0&&radius<=2500))return;
+            if(dim>3||!(radius>0&&radius<=2500))return;
             float x=0,z=0,gx=0,gz=0,r=0;
             if(moving){
                 x=in.readFloat();z=in.readFloat();
@@ -152,8 +152,8 @@ public final class BattleMap {
         if(v.dimension==0&&v.tiles.length==N*N){
             survey(v);
             g.blit(MapTexture.PIPELINE,IMAGE,x,y,0f,0f,side,side,RES,RES,RES,RES);
-        }else g.fill(x,y,right,bottom,v.dimension==1?0xff4f2b31:0xff424550);
-        double span=v.dimension==2?160:v.size;
+        }else g.fill(x,y,right,bottom,v.dimension==1?0xff4f2b31:v.dimension==3?0xff382848:0xff424550);
+        double span=v.dimension==2?160:v.dimension==3?1200:v.size;
         double pixels=(side-2)/span;
         g.enableScissor(x,y,right,bottom);
         int l=Math.clamp(x+(int)Math.round(side*.5+(v.x-v.radius)*pixels),x,right);
@@ -165,7 +165,7 @@ public final class BattleMap {
         draw(g,v,x+side*.5,y+side*.5,pixels,false);
         g.disableScissor();
         if(large){
-            var label=switch(v.dimension){case 1->"下界";case 2->"决战";default->"主世界";};
+            var label=switch(v.dimension){case 1->"下界";case 2->"决战";case 3->"末地";default->"主世界";};
             g.text(Minecraft.getInstance().font,label+"  边长 "+Math.round(2*v.radius),x,y-12,0xffffffff);
         }
     }
